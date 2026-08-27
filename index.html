@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Eclipta: astrología moderna, signo de la temporada, ciclos lunares y los doce signos del zodíaco.">
+  <meta name="description" content="Eclipta: astrología tropical y geocéntrica. Signo de la temporada, cielo del momento, ciclos lunares y los doce signos, con una lectura clara para quien no es astrólogo.">
   <meta name="theme-color" content="#070b1a">
   <title>Eclipta — Tu cielo, hoy</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -55,7 +55,7 @@
     .celestial-body { position: absolute; z-index: 4; transform: translate(-50%,-50%); }
     .celestial-body .body-dot { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
     .celestial-body:hover .body-dot, .celestial-body:focus-visible .body-dot { transform: scale(1.18); border-color: rgba(255,255,255,.7); box-shadow: 0 0 24px var(--planet-glow); }
-    .planet-tooltip { position: absolute; left: 50%; bottom: calc(100% + 12px); z-index: 20; width: max-content; max-width: 190px; transform: translate(-50%,8px); border: 1px solid rgba(245,158,11,.3); border-radius: 14px; background: rgba(7,11,26,.96); padding: 10px 12px; color: #e2e8f0; font-size: 12px; line-height: 1.45; text-align: left; box-shadow: 0 12px 35px rgba(0,0,0,.4); opacity: 0; visibility: hidden; transition: opacity .18s ease, transform .18s ease, visibility .18s; pointer-events: none; }
+    .planet-tooltip { position: absolute; left: 50%; bottom: calc(100% + 12px); z-index: 20; width: max-content; max-width: 240px; transform: translate(-50%,8px); border: 1px solid rgba(245,158,11,.3); border-radius: 14px; background: rgba(7,11,26,.96); padding: 10px 12px; color: #e2e8f0; font-size: 12px; line-height: 1.45; text-align: left; box-shadow: 0 12px 35px rgba(0,0,0,.4); opacity: 0; visibility: hidden; transition: opacity .18s ease, transform .18s ease, visibility .18s; pointer-events: none; }
     .celestial-body:hover .planet-tooltip, .celestial-body:focus-visible .planet-tooltip { opacity: 1; visibility: visible; transform: translate(-50%,0); }
     .celestial-body.edge-left .planet-tooltip { left: 0; transform: translate(0,8px); }
     .celestial-body.edge-left:hover .planet-tooltip, .celestial-body.edge-left:focus-visible .planet-tooltip { transform: translate(0,0); }
@@ -87,9 +87,10 @@
         <span class="font-display text-2xl tracking-wide text-parchment">Eclip<span class="text-amber-400">ta</span></span>
       </a>
       <div class="hidden items-center gap-8 text-sm text-slate-300 md:flex">
+        <a class="transition hover:text-amber-300" href="#lectura">Cómo leemos</a>
         <a class="transition hover:text-amber-300" href="#cielo">Tu cielo</a>
         <a class="transition hover:text-amber-300" href="#alineacion">Alineación</a>
-        <a class="transition hover:text-amber-300" href="#momentos">Mejores momentos</a>
+        <a class="transition hover:text-amber-300" href="#momentos">Ciclo lunar</a>
         <a class="transition hover:text-amber-300" href="#signos">Los signos</a>
       </div>
       <a href="#signos" class="rounded-full border border-amber-400/50 px-4 py-2 text-sm font-semibold text-amber-300 transition hover:bg-amber-400 hover:text-slate-950">Descubrir mi signo</a>
@@ -130,6 +131,41 @@
       </div>
     </section>
 
+    <section id="lectura" class="border-y border-white/10 bg-indigo-950/20 px-5 py-20 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-10 max-w-3xl">
+          <p class="mb-3 text-xs font-semibold uppercase tracking-[.24em] text-amber-400">El marco de Eclipta</p>
+          <h2 class="font-display text-4xl text-parchment sm:text-5xl">Cómo leemos el cielo</h2>
+          <p class="mt-4 leading-relaxed text-slate-400">Antes de los signos y los planetas, cuatro acuerdos simples. Así el mapa no se lee como magia, ni como un pronóstico científico: se lee como un lenguaje simbólico, visto desde la Tierra.</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <article class="glass rounded-3xl border border-white/10 p-6">
+            <p class="text-xs font-semibold uppercase tracking-[.18em] text-sky-300">1 · Desde acá</p>
+            <h3 class="mt-3 font-display text-2xl text-parchment">Geocéntrico</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-400">El mapa se dibuja como se ve desde la Tierra. No es un error de astronomía: es el punto de vista de quien vive el momento. El Sol “entra” en un signo porque, desde acá, recorre ese tramo del cielo.</p>
+          </article>
+          <article class="glass rounded-3xl border border-white/10 p-6">
+            <p class="text-xs font-semibold uppercase tracking-[.18em] text-amber-300">2 · Las estaciones</p>
+            <h3 class="mt-3 font-display text-2xl text-parchment">Zodíaco tropical</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-400">Los signos siguen el año solar —equinoccios y solsticios—, no las constelaciones que ves de noche. Aries marca el arranque de un ciclo; no “la foto” de la constelación de fondo, que se desplazó con los siglos.</p>
+          </article>
+          <article class="glass rounded-3xl border border-white/10 p-6">
+            <p class="text-xs font-semibold uppercase tracking-[.18em] text-orange-300">3 · Cuatro estilos</p>
+            <h3 class="mt-3 font-display text-2xl text-parchment">Elementos y ritmos</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-400">Fuego inicia, Tierra sostiene, Aire relaciona, Agua siente. Cada signo combina ese elemento con un ritmo: <span class="text-slate-300">cardinal</span> (empieza), <span class="text-slate-300">fijo</span> (mantiene) o <span class="text-slate-300">mutable</span> (adapta).</p>
+          </article>
+          <article class="glass rounded-3xl border border-white/10 p-6">
+            <p class="text-xs font-semibold uppercase tracking-[.18em] text-violet-300">4 · Doce lugares</p>
+            <h3 class="mt-3 font-display text-2xl text-parchment">Dos sistemas de casas</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-400">En la carta natal moderna usamos <span class="text-slate-300">Placidus</span>: sectores medidos desde el horizonte y el mediodía local, de tamaños distintos. En la lectura helenística, cada signo entero es una casa. Si ves ambos, no es un error editorial: son dos modos de partir el mismo cielo, y lo vamos a marcar.</p>
+          </article>
+        </div>
+        <div class="mt-6 rounded-2xl border border-amber-400/20 bg-amber-400/[.06] px-5 py-4 text-sm leading-relaxed text-slate-400">
+          <p><strong class="font-medium text-amber-300">Nota de lectura.</strong> Esta página muestra el cielo cotidiano y los signos de temporada en clave tropical. Todavía no calcula una carta natal completa. Cuando haya horaria o técnicas helenísticas, el cambio a casas enteras va a estar anunciado en esa sección.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="cielo" class="border-y border-white/10 bg-slate-950/40 px-5 py-20 lg:px-8">
       <div class="mx-auto max-w-7xl">
         <div class="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
@@ -137,12 +173,12 @@
           <div class="text-left md:text-right"><p id="liveDate" class="font-medium text-slate-200"></p><p id="liveTime" class="mt-1 font-mono text-2xl text-amber-300" aria-live="polite"></p></div>
         </div>
         <div class="mb-6 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4" aria-label="Cómo interpretar las posiciones planetarias">
-          <div class="bg-slate-950/80 p-4"><p class="text-xs font-semibold text-amber-300">Cuerpo celeste</p><p class="mt-1 text-xs leading-relaxed text-slate-400">Indica el área de la experiencia: identidad, emociones, mente, vínculos o acción.</p></div>
-          <div class="bg-slate-950/80 p-4"><p class="text-xs font-semibold text-violet-300">Signo</p><p class="mt-1 text-xs leading-relaxed text-slate-400">Describe el estilo con el que esa energía se expresa en este momento.</p></div>
-          <div class="bg-slate-950/80 p-4"><p class="text-xs font-semibold text-sky-300">Grado</p><p class="mt-1 text-xs leading-relaxed text-slate-400">Ubica al cuerpo dentro de los 30 grados que ocupa cada signo.</p></div>
-          <div class="bg-slate-950/80 p-4"><p class="text-xs font-semibold text-emerald-300">Movimiento</p><p class="mt-1 text-xs leading-relaxed text-slate-400">Directo indica avance aparente; retrógrado sugiere revisión simbólica.</p></div>
+          <div class="bg-slate-950/80 p-4"><p class="text-xs font-semibold text-amber-300">Planeta</p><p class="mt-1 text-xs leading-relaxed text-slate-400">Qué función de la vida está en juego: identidad, necesidad, pensamiento, vínculo, acción, sentido o límite.</p></div>
+          <div class="bg-slate-950/80 p-4"><p class="text-xs font-semibold text-violet-300">Signo</p><p class="mt-1 text-xs leading-relaxed text-slate-400">El estilo con el que esa función se expresa ahora, según el tramo tropical de 30° que ocupa.</p></div>
+          <div class="bg-slate-950/80 p-4"><p class="text-xs font-semibold text-sky-300">Grado</p><p class="mt-1 text-xs leading-relaxed text-slate-400">El punto fino dentro del signo. Cada signo tiene 30 grados; el número dice qué tan adentro está.</p></div>
+          <div class="bg-slate-950/80 p-4"><p class="text-xs font-semibold text-emerald-300">Movimiento</p><p class="mt-1 text-xs leading-relaxed text-slate-400">Directo: el planeta avanza en el mapa. Retrógrado: parece volver atrás; se lee como revisión, no como falla.</p></div>
         </div>
-        <div id="planetGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5"></div>
+        <div id="planetGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
         <div class="glass mt-7 overflow-visible rounded-3xl border border-white/10 p-5 sm:p-8">
           <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div><p class="text-xs font-semibold uppercase tracking-[.2em] text-violet-300">Mapa zodiacal</p><h3 class="mt-2 font-display text-3xl text-parchment">Posiciones sobre el cielo</h3></div>
@@ -151,7 +187,7 @@
           <div id="planetOrbit" class="orbit-map relative mx-auto mt-8 aspect-square w-full max-w-[38rem]" aria-label="Mapa gráfico de posiciones planetarias actuales"></div>
           <div id="planetLegend" class="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-slate-400"></div>
         </div>
-        <p class="mt-5 text-xs leading-relaxed text-slate-500">Mapa geocéntrico orientativo: las posiciones zodiacales se calculan desde ciclos orbitales medios. El estado directo/retrógrado es una estimación visual y no sustituye una efeméride profesional.</p>
+        <p class="mt-5 text-xs leading-relaxed text-slate-500">Mapa geocéntrico y tropical, orientativo: las posiciones se estiman con ciclos orbitales medios. El estado directo o retrógrado es visual y no sustituye una efeméride profesional. Los siete cuerpos son los de la astrología tradicional: Sol, Luna y los cinco planetas visibles a simple vista.</p>
       </div>
     </section>
 
@@ -161,7 +197,7 @@
         <div class="mb-10 max-w-3xl">
           <p class="mb-3 text-xs font-semibold uppercase tracking-[.24em] text-amber-400">Agenda del cielo</p>
           <h2 class="font-display text-4xl text-parchment sm:text-5xl">Próxima alineación</h2>
-          <p class="mt-4 leading-relaxed text-slate-400">Una alineación planetaria es una agrupación <strong class="font-medium text-slate-300">aparente</strong> de varios planetas sobre la eclíptica vista desde la Tierra. No forman una línea recta real en el espacio.</p>
+          <p class="mt-4 leading-relaxed text-slate-400">Una alineación es una agrupación <strong class="font-medium text-slate-300">aparente</strong> de varios planetas sobre la eclíptica, vista desde la Tierra. No forman una línea recta en el espacio. En astronomía es un espectáculo del cielo; en astrología es un <strong class="font-medium text-slate-300">momento que se puede leer</strong>, no una causa física.</p>
         </div>
 
         <div class="grid gap-6 lg:grid-cols-[.9fr_1.1fr]">
@@ -189,23 +225,23 @@
           </article>
 
           <div class="grid gap-4 sm:grid-cols-2">
-            <article class="glass rounded-3xl border border-white/10 p-6"><span class="text-2xl text-amber-300">✦</span><h3 class="mt-5 font-display text-2xl text-parchment">Portal energético</h3><p class="mt-3 text-sm leading-relaxed text-slate-400">En la lectura astrológica, la reunión visual de varios astros simboliza una oportunidad para integrar lo emocional, mental y espiritual.</p></article>
-            <article class="glass rounded-3xl border border-white/10 p-6"><span class="text-2xl text-pink-300">◎</span><h3 class="mt-5 font-display text-2xl text-parchment">Arquetipos intensificados</h3><p class="mt-3 text-sm leading-relaxed text-slate-400">Cada planeta representa un área distinta. Su aparición conjunta se interpreta como una conversación simbólica entre varias dimensiones de la vida.</p></article>
-            <article class="glass rounded-3xl border border-white/10 p-6"><span class="text-2xl text-violet-300">↺</span><h3 class="mt-5 font-display text-2xl text-parchment">Revisión y sanación</h3><p class="mt-3 text-sm leading-relaxed text-slate-400">Algunas corrientes lo toman como una invitación a reconocer patrones, soltar cargas emocionales y elegir qué aprendizajes conservar.</p></article>
-            <article class="glass rounded-3xl border border-white/10 p-6"><span class="text-2xl text-sky-300">◇</span><h3 class="mt-5 font-display text-2xl text-parchment">Sentido cotidiano</h3><p class="mt-3 text-sm leading-relaxed text-slate-400">En el habla popular, “se alinearon los planetas” describe ese momento improbable en que varios factores favorecen finalmente un deseo o proyecto.</p></article>
+            <article class="glass rounded-3xl border border-white/10 p-6"><span class="text-2xl text-amber-300">✦</span><h3 class="mt-5 font-display text-2xl text-parchment">Un momento para leer</h3><p class="mt-3 text-sm leading-relaxed text-slate-400">La reunión visual no “hace” que ocurra algo. Marca un instante cuyo dibujo se puede interpretar, como se lee un sueño o un símbolo: por la calidad del tiempo, no por un empujón invisible.</p></article>
+            <article class="glass rounded-3xl border border-white/10 p-6"><span class="text-2xl text-pink-300">◎</span><h3 class="mt-5 font-display text-2xl text-parchment">Varias funciones a la vez</h3><p class="mt-3 text-sm leading-relaxed text-slate-400">Cada planeta nombra una función distinta —deseo, vínculo, límite, sentido—. Juntos en el mismo tramo del cielo, esas funciones se leen en diálogo, no como un único mensaje.</p></article>
+            <article class="glass rounded-3xl border border-white/10 p-6"><span class="text-2xl text-violet-300">↺</span><h3 class="mt-5 font-display text-2xl text-parchment">Patrones que vuelven</h3><p class="mt-3 text-sm leading-relaxed text-slate-400">Los ciclos no anuncian un destino fijo. Señalan cuándo un tema interior —un modo de vincularte, de actuar o de frenarte— tiende a mostrarse otra vez, y con más nitidez.</p></article>
+            <article class="glass rounded-3xl border border-white/10 p-6"><span class="text-2xl text-sky-300">◇</span><h3 class="mt-5 font-display text-2xl text-parchment">En el habla cotidiana</h3><p class="mt-3 text-sm leading-relaxed text-slate-400">“Se alinearon los planetas” nombra, en el lenguaje común, ese instante raro en que varios factores coinciden. Es una metáfora cultural; no una prueba de que el cielo cause el resultado.</p></article>
           </div>
         </div>
 
         <div class="mt-6 flex flex-col justify-between gap-3 border-t border-white/10 pt-5 text-xs leading-relaxed text-slate-500 sm:flex-row">
-          <p>La interpretación astrológica es simbólica; no existe evidencia científica de que estas agrupaciones causen cambios en la conducta o los acontecimientos.</p>
-          <p class="shrink-0">Fuentes: <a class="text-slate-400 underline decoration-white/20 underline-offset-4 hover:text-amber-300" href="https://science.nasa.gov/solar-system/skywatching/planetary-alignments-and-planet-parades/" target="_blank" rel="noreferrer">NASA</a> · <a class="text-slate-400 underline decoration-white/20 underline-offset-4 hover:text-amber-300" href="https://starwalk.space/en/infographics/planetary-alignment" target="_blank" rel="noreferrer">Star Walk</a></p>
+          <p>La astronomía describe el fenómeno; la astrología lo lee como símbolo. No hay evidencia científica de que estas agrupaciones causen cambios en la conducta o los hechos.</p>
+          <p class="shrink-0">Cielo observable: <a class="text-slate-400 underline decoration-white/20 underline-offset-4 hover:text-amber-300" href="https://science.nasa.gov/solar-system/skywatching/planetary-alignments-and-planet-parades/" target="_blank" rel="noreferrer">NASA</a> · <a class="text-slate-400 underline decoration-white/20 underline-offset-4 hover:text-amber-300" href="https://starwalk.space/en/infographics/planetary-alignment" target="_blank" rel="noreferrer">Star Walk</a></p>
         </div>
       </div>
     </section>
 
     <section id="momentos" class="px-5 py-20 lg:px-8">
       <div class="mx-auto max-w-7xl">
-        <div class="mb-10 max-w-3xl"><p class="mb-3 text-xs font-semibold uppercase tracking-[.24em] text-violet-300">Brújula lunar</p><h2 class="font-display text-4xl text-parchment sm:text-5xl">El mejor momento para decidir</h2><p class="mt-4 text-slate-400">Ideas para acompañar el ritmo del mes, sin cederle al cielo las decisiones que son tuyas.</p></div>
+        <div class="mb-10 max-w-3xl"><p class="mb-3 text-xs font-semibold uppercase tracking-[.24em] text-violet-300">El mes como capítulo</p><h2 class="font-display text-4xl text-parchment sm:text-5xl">El ritmo de la Luna</h2><p class="mt-4 text-slate-400">La lunación no manda sobre tus decisiones: marca una <strong class="font-medium text-slate-300">calidad de tiempo</strong>. Crecer, mostrar, recoger o descansar son distintos capítulos del mismo ciclo. El cielo propone un tono; la elección sigue siendo tuya.</p></div>
         <div class="grid gap-5 lg:grid-cols-[1.15fr_1fr_1fr_1fr]">
           <article class="glass rounded-3xl border border-amber-400/25 p-7 shadow-glow">
             <div id="moonIcon" class="mb-6 text-6xl"></div><p class="text-xs uppercase tracking-[.2em] text-amber-300">Fase actual</p><h3 id="moonPhase" class="mt-2 font-display text-3xl text-parchment"></h3><p id="moonIllumination" class="mt-2 text-sm text-slate-400"></p><p id="moonAdvice" class="mt-5 leading-relaxed text-slate-300"></p>
@@ -218,7 +254,7 @@
     <section id="horoscopo" class="border-y border-white/10 bg-indigo-950/25 px-5 py-20 lg:px-8">
       <div class="mx-auto max-w-7xl">
         <div class="grid gap-10 lg:grid-cols-[.75fr_1.25fr]">
-          <div><p class="mb-3 text-xs font-semibold uppercase tracking-[.24em] text-amber-400">Una guía, no un destino</p><h2 class="font-display text-4xl text-parchment sm:text-5xl">Horóscopo</h2><p class="mt-4 max-w-md text-slate-400">Elegí tu signo y la mirada que necesitás: la energía de hoy o la perspectiva del mes.</p></div>
+          <div><p class="mb-3 text-xs font-semibold uppercase tracking-[.24em] text-amber-400">Una guía, no un destino</p><h2 class="font-display text-4xl text-parchment sm:text-5xl">Horóscopo</h2><p class="mt-4 max-w-md text-slate-400">Elegí tu signo solar —el tramo tropical donde estaba el Sol al nacer— y el período. No predice hechos: ofrece un tono para participar en el tiempo que estás atravesando.</p></div>
           <div class="glass rounded-3xl border border-white/10 p-6 sm:p-8">
             <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <label class="text-sm text-slate-300">Tu signo <select id="horoscopeSign" class="ml-2 rounded-xl border border-white/10 bg-slate-900 px-3 py-2 text-white outline-none focus:border-amber-400"></select></label>
@@ -233,13 +269,20 @@
 
     <section id="signos" class="px-5 py-20 lg:px-8">
       <div class="mx-auto max-w-7xl">
-        <div class="mb-12 text-center"><p class="mb-3 text-xs font-semibold uppercase tracking-[.24em] text-violet-300">El círculo zodiacal</p><h2 class="font-display text-4xl text-parchment sm:text-5xl">Doce formas de habitar el mundo</h2><p class="mx-auto mt-4 max-w-2xl text-slate-400">Explorá sus dones, tensiones y lenguaje elemental. Tocá una carta para verla en detalle.</p></div>
+        <div class="mb-12 text-center"><p class="mb-3 text-xs font-semibold uppercase tracking-[.24em] text-violet-300">El círculo tropical</p><h2 class="font-display text-4xl text-parchment sm:text-5xl">Doce modos de empezar un ciclo</h2><p class="mx-auto mt-4 max-w-2xl text-slate-400">Cada signo une un elemento con un ritmo. El Sol recorre uno por mes, más o menos: es el “signo de la temporada”, no toda tu carta. Tocá una carta para verlo en detalle.</p></div>
         <div id="zodiacGrid" class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6"></div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-white/10 px-5 py-10 text-center text-sm text-slate-500"><div class="mx-auto max-w-7xl"><p class="font-display text-xl text-parchment">Eclip<span class="text-amber-400">ta</span> ✦</p><p class="mt-2">Astrología para observarte, no para limitarte.</p><p class="mt-5">© <span id="year"></span> Eclipta</p></div></footer>
+  <footer class="border-t border-white/10 px-5 py-10 text-center text-sm text-slate-500">
+    <div class="mx-auto max-w-3xl">
+      <p class="font-display text-xl text-parchment">Eclip<span class="text-amber-400">ta</span> ✦</p>
+      <p class="mt-2">Astrología para observarte, no para limitarte.</p>
+      <p class="mt-4 text-xs leading-relaxed">Lectura tropical y geocéntrica. Carta natal moderna: casas Placidus. Técnicas helenísticas o horaria, cuando existan: casas enteras, anunciadas en esa sección.</p>
+      <p class="mt-5">© <span id="year"></span> Eclipta</p>
+    </div>
+  </footer>
 
   <div id="signModal" class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-950/80 p-0 backdrop-blur-sm sm:items-center sm:p-5" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-panel max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-3xl border border-white/10 bg-[#11152b] shadow-2xl sm:rounded-3xl">
@@ -251,21 +294,32 @@
   <script>
     // Fuente única y editable de información zodiacal.
     const zodiacSigns = [
-      { id:'aries', name:'Aries', glyph:'♈', symbol:'El Carnero', dates:'21 de marzo al 19 de abril', start:[3,21], end:[4,19], element:'Fuego', quality:'Cardinal', ruler:'Marte', description:'Es la chispa inicial del zodíaco: impulso, coraje y deseo de abrir caminos. Aries aprende haciendo y enciende el movimiento donde otros todavía dudan.', strengths:['Valiente','Entusiasta','Líder natural'], weaknesses:['Impaciente','Impulsivo','Temperamental'], phrase:'Tu coraje abre la puerta que tu mente todavía está midiendo.' },
-      { id:'taurus', name:'Tauro', glyph:'♉', symbol:'El Toro', dates:'20 de abril al 20 de mayo', start:[4,20], end:[5,20], element:'Tierra', quality:'Fijo', ruler:'Venus', description:'Tauro cultiva estabilidad, placer y valor duradero. Su ritmo constante transforma lo sencillo en abundancia y protege aquello que merece crecer.', strengths:['Leal','Paciente','Confiable'], weaknesses:['Obstinado','Posesivo','Resistente al cambio'], phrase:'Lo que cuidás con paciencia se convierte en raíz.' },
-      { id:'gemini', name:'Géminis', glyph:'♊', symbol:'Los Gemelos', dates:'21 de mayo al 20 de junio', start:[5,21], end:[6,20], element:'Aire', quality:'Mutable', ruler:'Mercurio', description:'Géminis conecta ideas, personas y perspectivas. Curioso y versátil, encuentra nuevas preguntas en cada conversación y movimiento en cada certeza.', strengths:['Curioso','Ingenioso','Adaptable'], weaknesses:['Disperso','Inquieto','Inconstante'], phrase:'Una nueva pregunta puede cambiar todo el mapa.' },
-      { id:'cancer', name:'Cáncer', glyph:'♋', symbol:'El Cangrejo', dates:'21 de junio al 22 de julio', start:[6,21], end:[7,22], element:'Agua', quality:'Cardinal', ruler:'Luna', description:'Cáncer percibe las mareas emocionales y crea refugio. Su sensibilidad guarda memoria, nutre vínculos y convierte la intuición en cuidado concreto.', strengths:['Empático','Protector','Intuitivo'], weaknesses:['Susceptible','Apegado','Cambiante'], phrase:'Tu sensibilidad no es un peso: es una brújula.' },
-      { id:'leo', name:'Leo', glyph:'♌', symbol:'El León', dates:'23 de julio al 22 de agosto', start:[7,23], end:[8,22], element:'Fuego', quality:'Fijo', ruler:'Sol', description:'Leo irradia creatividad, calidez y presencia. Viene a expresarse con corazón, a celebrar lo auténtico y a recordarnos el poder de una alegría compartida.', strengths:['Generoso','Creativo','Carismático'], weaknesses:['Orgulloso','Dramático','Dominante'], phrase:'Brillar también es dar permiso a otros para encenderse.' },
-      { id:'virgo', name:'Virgo', glyph:'♍', symbol:'La Doncella', dates:'23 de agosto al 22 de septiembre', start:[8,23], end:[9,22], element:'Tierra', quality:'Mutable', ruler:'Mercurio', description:'Virgo observa los detalles que vuelven posible la mejora. Su inteligencia práctica ordena, depura y pone el talento al servicio de algo valioso.', strengths:['Analítico','Diligente','Práctico'], weaknesses:['Perfeccionista','Crítico','Preocupado'], phrase:'El pequeño ajuste de hoy puede transformar todo el sistema.' },
-      { id:'libra', name:'Libra', glyph:'♎', symbol:'La Balanza', dates:'23 de septiembre al 22 de octubre', start:[9,23], end:[10,22], element:'Aire', quality:'Cardinal', ruler:'Venus', description:'Libra busca armonía sin renunciar al intercambio. Lee los matices, construye puentes y encuentra belleza en el arte de considerar al otro.', strengths:['Diplomático','Sociable','Justo'], weaknesses:['Indeciso','Complaciente','Evasivo'], phrase:'El equilibrio no se encuentra: se crea con cada elección.' },
-      { id:'scorpio', name:'Escorpio', glyph:'♏', symbol:'El Escorpión', dates:'23 de octubre al 21 de noviembre', start:[10,23], end:[11,21], element:'Agua', quality:'Fijo', ruler:'Plutón y Marte', description:'Escorpio atraviesa la superficie para revelar lo esencial. Intenso y regenerador, comprende que toda transformación profunda empieza con una verdad.', strengths:['Apasionado','Leal','Perspicaz'], weaknesses:['Celoso','Reservado','Obsesivo'], phrase:'Nombrar lo verdadero es el primer acto de transformación.' },
-      { id:'sagittarius', name:'Sagitario', glyph:'♐', symbol:'El Arquero', dates:'22 de noviembre al 21 de diciembre', start:[11,22], end:[12,21], element:'Fuego', quality:'Mutable', ruler:'Júpiter', description:'Sagitario expande horizontes mediante experiencia, filosofía y aventura. Su entusiasmo persigue sentido y contagia la confianza de que siempre existe un más allá.', strengths:['Optimista','Honesto','Aventurero'], weaknesses:['Imprudente','Exagerado','Impaciente'], phrase:'Tu horizonte crece cada vez que elegís aprender.' },
-      { id:'capricorn', name:'Capricornio', glyph:'♑', symbol:'La Cabra marina', dates:'22 de diciembre al 19 de enero', start:[12,22], end:[1,19], element:'Tierra', quality:'Cardinal', ruler:'Saturno', description:'Capricornio construye con propósito y perspectiva. Respeta el tiempo, convierte la ambición en estructura y comprende el valor de sostener una promesa.', strengths:['Disciplinado','Responsable','Estratégico'], weaknesses:['Rígido','Pesimista','Exigente'], phrase:'Cada paso constante vuelve habitable una gran visión.' },
-      { id:'aquarius', name:'Acuario', glyph:'♒', symbol:'El Portador de Agua', dates:'20 de enero al 18 de febrero', start:[1,20], end:[2,18], element:'Aire', quality:'Fijo', ruler:'Urano y Saturno', description:'Acuario imagina sistemas nuevos y futuros colectivos. Original e independiente, cuestiona lo heredado para abrir espacio a una comunidad más libre.', strengths:['Innovador','Humanitario','Independiente'], weaknesses:['Distante','Impredecible','Rebelde'], phrase:'Tu diferencia puede ser la idea que el futuro necesita.' },
-      { id:'pisces', name:'Piscis', glyph:'♓', symbol:'Los Peces', dates:'19 de febrero al 20 de marzo', start:[2,19], end:[3,20], element:'Agua', quality:'Mutable', ruler:'Neptuno y Júpiter', description:'Piscis disuelve fronteras mediante imaginación, compasión y percepción sutil. Su mundo simbólico recuerda que también conocemos a través del sentir.', strengths:['Compasivo','Imaginativo','Sensible'], weaknesses:['Evasivo','Idealista','Influenciable'], phrase:'Lo que imaginás con ternura también puede encontrar forma.' }
+      { id:'aries', name:'Aries', glyph:'♈', symbol:'El Carnero', dates:'21 de marzo al 19 de abril', start:[3,21], end:[4,19], element:'Fuego', quality:'Cardinal', ruler:'Marte', description:'Fuego cardinal: el arranque del año tropical. Aries no describe a “gente impulsiva” en abstracto; nombra el gesto de iniciar. Es el coraje de dar el primer paso cuando todavía no hay mapa, y el riesgo de no esperar a nadie.', strengths:['Arranca sin pedir permiso','Enciende a otros','Aprende haciendo'], weaknesses:['Se impacienta si el ritmo es ajeno','Parte antes de escuchar','Confunde prisa con claridad'], phrase:'Tu coraje abre la puerta que tu mente todavía está midiendo.' },
+      { id:'taurus', name:'Tauro', glyph:'♉', symbol:'El Toro', dates:'20 de abril al 20 de mayo', start:[4,20], end:[5,20], element:'Tierra', quality:'Fijo', ruler:'Venus', description:'Tierra fija: lo que ya empezó, ahora pide cuerpo. Tauro es el arte de sostener —un valor, un placer, una promesa— el tiempo suficiente para que eche raíz. No es lentitud: es la negativa a gastar lo que merece quedarse.', strengths:['Da continuidad','Cuida lo concreto','Sabe qué vale la pena'], weaknesses:['Se aferra cuando ya conviene soltar','Confunde seguridad con inmovilidad','Le cuesta el cambio ajeno'], phrase:'Lo que cuidás con paciencia se convierte en raíz.' },
+      { id:'gemini', name:'Géminis', glyph:'♊', symbol:'Los Gemelos', dates:'21 de mayo al 20 de junio', start:[5,21], end:[6,20], element:'Aire', quality:'Mutable', ruler:'Mercurio', description:'Aire mutable: el signo que traduce. Géminis no “es” dos caras; es la capacidad de pasar de una idea a otra, de una conversación a la siguiente, y de encontrar la pregunta que desarma una certeza. Su don es el intercambio; su límite, no aterrizar.', strengths:['Conecta mundos distintos','Hace preguntas útiles','Se adapta sin drama'], weaknesses:['Se dispersa','Abandona antes de profundizar','Habla para no sentir'], phrase:'Una nueva pregunta puede cambiar todo el mapa.' },
+      { id:'cancer', name:'Cáncer', glyph:'♋', symbol:'El Cangrejo', dates:'21 de junio al 22 de julio', start:[6,21], end:[7,22], element:'Agua', quality:'Cardinal', ruler:'Luna', description:'Agua cardinal: iniciar desde el cuidado. Cáncer arranca un ciclo por la vía del refugio, la memoria y el cuerpo. Percibe el clima emocional de un lugar antes de que se nombre. No es “ser sensible”: es saber qué necesita protección para poder crecer.', strengths:['Crea pertenencia','Lee el clima emocional','Nutre con hechos'], weaknesses:['Se retira si se siente expuesto','Confunde cuidado con control','Guarda lo que ya no cabe'], phrase:'Tu sensibilidad no es un peso: es una brújula.' },
+      { id:'leo', name:'Leo', glyph:'♌', symbol:'El León', dates:'23 de julio al 22 de agosto', start:[7,23], end:[8,22], element:'Fuego', quality:'Fijo', ruler:'Sol', description:'Fuego fijo: sostener el brillo. Leo no pide aplauso por vanidad vacía; pide que lo vivo tenga un centro visible. Es la calidez de ocuparse un lugar sin disculparse, y el riesgo de convertir esa presencia en escenario.', strengths:['Da calor y forma','Anima lo que está tímido','Se juega por lo que ama'], weaknesses:['Se ofende si no lo miran','Dramatiza para no pedir','Convierte el centro en escenario'], phrase:'Brillar también es dar permiso a otros para encenderse.' },
+      { id:'virgo', name:'Virgo', glyph:'♍', symbol:'La Doncella', dates:'23 de agosto al 22 de septiembre', start:[8,23], end:[9,22], element:'Tierra', quality:'Mutable', ruler:'Mercurio', description:'Tierra mutable: mejorar lo que ya existe. Virgo no es perfeccionismo de catálogo; es la inteligencia que separa lo útil de lo ruidoso. Ordena, depura y pone el talento al servicio de algo que funcione en la vida real.', strengths:['Ve el detalle que cambia el conjunto','Sirve sin teatro','Corrige con precisión'], weaknesses:['Se vuelve crítico con lo vivo','Pospone por no estar “listo”','Confunde utilidad con valor'], phrase:'El pequeño ajuste de hoy puede transformar todo el sistema.' },
+      { id:'libra', name:'Libra', glyph:'♎', symbol:'La Balanza', dates:'23 de septiembre al 22 de octubre', start:[9,23], end:[10,22], element:'Aire', quality:'Cardinal', ruler:'Venus', description:'Aire cardinal: empezar por el otro. Libra inicia el semestre opuesto a Aries: el yo se prueba en el vínculo. Busca proporción, no paz a cualquier precio. Su arte es el acuerdo; su trampa, no elegir para no romper la armonía.', strengths:['Crea puentes','Ve los dos lados','Cuida la forma del encuentro'], weaknesses:['Dilata la decisión','Cede para no incomodar','Confunde justicia con agrado'], phrase:'El equilibrio no se encuentra: se crea con cada elección.' },
+      { id:'scorpio', name:'Escorpio', glyph:'♏', symbol:'El Escorpión', dates:'23 de octubre al 21 de noviembre', start:[10,23], end:[11,21], element:'Agua', quality:'Fijo', ruler:'Marte', description:'Agua fija: no soltar hasta tocar el fondo. Escorpio sostiene lo emocional cuando otros ya cambiaron de tema. En la tradición, su regente es Marte: el deseo de atravesar. Plutón se suma en lecturas modernas como símbolo de lo que muere y vuelve. La transformación empieza cuando se nombra lo que estaba tapado.', strengths:['Va al hueso','Es leal en lo íntimo','Soporta la verdad incómoda'], weaknesses:['Controla para no herirse','Guarda rencor como memoria','Confunde intensidad con cercanía'], phrase:'Nombrar lo verdadero es el primer acto de transformación.' },
+      { id:'sagittarius', name:'Sagitario', glyph:'♐', symbol:'El Arquero', dates:'22 de noviembre al 21 de diciembre', start:[11,22], end:[12,21], element:'Fuego', quality:'Mutable', ruler:'Júpiter', description:'Fuego mutable: el sentido se busca en movimiento. Sagitario no se contenta con el dato; quiere el porqué y el más allá. Expande por viaje, estudio o fe. Su don es la confianza; su sombra, prometer un horizonte que todavía no caminó.', strengths:['Abre perspectiva','Dice lo que ve','Contagia ganas de aprender'], weaknesses:['Pasa por encima del detalle','Dogmatiza su verdad','Huye cuando el mundo se achica'], phrase:'Tu horizonte crece cada vez que elegís aprender.' },
+      { id:'capricorn', name:'Capricornio', glyph:'♑', symbol:'La Cabra marina', dates:'22 de diciembre al 19 de enero', start:[12,22], end:[1,19], element:'Tierra', quality:'Cardinal', ruler:'Saturno', description:'Tierra cardinal: empezar construyendo. Capricornio inicia el invierno boreal con una pregunta práctica: ¿esto se sostiene en el tiempo? Respeta el límite, convierte la ambición en estructura y entiende que una promesa vale más que un impulso.', strengths:['Da forma duradera','Asume responsabilidad','Piensa a largo plazo'], weaknesses:['Se endurece','Mide el valor por el rendimiento','Olvida el cuerpo en el camino'], phrase:'Cada paso constante vuelve habitable una gran visión.' },
+      { id:'aquarius', name:'Acuario', glyph:'♒', symbol:'El Portador de Agua', dates:'20 de enero al 18 de febrero', start:[1,20], end:[2,18], element:'Aire', quality:'Fijo', ruler:'Saturno', description:'Aire fijo: una idea que se mantiene, aunque incomode. En la tradición, Acuario es de Saturno: el límite puesto al servicio de un sistema más justo. Urano se suma en la lectura moderna como ruptura e invención. No es “ser raro”: es no traicionar el principio colectivo que ya vislumbró.', strengths:['Piensa más allá del círculo íntimo','Sostiene una idea nueva','Libera lo que estaba atado a la costumbre'], weaknesses:['Se distancia para no depender','Rebelde por reflejo','Olvida el corazón del otro'], phrase:'Tu diferencia puede ser la idea que el futuro necesita.' },
+      { id:'pisces', name:'Piscis', glyph:'♓', symbol:'Los Peces', dates:'19 de febrero al 20 de marzo', start:[2,19], end:[3,20], element:'Agua', quality:'Mutable', ruler:'Júpiter', description:'Agua mutable: el ciclo se disuelve para volver a empezar. Piscis no “es soñador” de folleto; es la porosidad que siente lo que no tiene bordes claros. Júpiter es su regente tradicional (fe, sentido); Neptuno, en la lectura moderna, nombra lo inefable. El don es la compasión; el riesgo, perderse en lo ajeno.', strengths:['Percibe lo no dicho','Imagina otra forma','Acompaña sin forzar'], weaknesses:['Se evade','Idealiza y después se desilusiona','Toma como propio el clima de otros'], phrase:'Lo que imaginás con ternura también puede encontrar forma.' }
     ];
 
     const elementStyles = { Fuego:'bg-orange-400/15 text-orange-300 border-orange-400/25', Tierra:'bg-emerald-400/15 text-emerald-300 border-emerald-400/25', Aire:'bg-sky-400/15 text-sky-300 border-sky-400/25', Agua:'bg-violet-400/15 text-violet-300 border-violet-400/25' };
+    const elementHints = {
+      Fuego:'Calor y movimiento: inicia, muestra, arriesga.',
+      Tierra:'Cuerpo y duración: sostiene, cultiva, da forma.',
+      Aire:'Relación y lenguaje: conecta, compara, nombra.',
+      Agua:'Memoria y clima interior: siente, une, disuelve.'
+    };
+    const qualityHints = {
+      Cardinal:'Ritmo de comienzo: abre un ciclo.',
+      Fijo:'Ritmo de persistencia: profundiza y mantiene.',
+      Mutable:'Ritmo de tránsito: adapta, traduce, cierra para abrir otro.'
+    };
     const signExpressions = {
       aries:'actuar con decisión y abrir caminos', taurus:'construir seguridad y avanzar con paciencia',
       gemini:'intercambiar ideas y explorar alternativas', cancer:'cuidar lo cercano y escuchar la sensibilidad',
@@ -275,11 +329,13 @@
       aquarius:'innovar y pensar en lo colectivo', pisces:'imaginar, empatizar y confiar en la intuición'
     };
     const planetInfo = [
-      { name:'Sol', icon:'☉', meaning:'Identidad, vitalidad y propósito', period:365.256, base:280.46, color:'text-amber-300', hex:'#fbbf24', radius:24 },
-      { name:'Luna', icon:'☽', meaning:'Emociones, instinto y necesidades', period:27.322, base:218.32, color:'text-slate-200', hex:'#e2e8f0', radius:29 },
-      { name:'Mercurio', icon:'☿', meaning:'Pensamiento, comunicación y aprendizaje', period:87.969, base:252.25, color:'text-sky-300', hex:'#7dd3fc', radius:34, retro:116 },
-      { name:'Venus', icon:'♀', meaning:'Afectos, vínculos, placer y valores', period:224.701, base:181.98, color:'text-pink-300', hex:'#f9a8d4', radius:38, retro:584 },
-      { name:'Marte', icon:'♂', meaning:'Acción, deseo, impulso y límites', period:686.98, base:355.43, color:'text-red-300', hex:'#f87171', radius:42, retro:780 }
+      { name:'Sol', icon:'☉', meaning:'El centro consciente: cómo te mostrás y qué te da vitalidad.', period:365.256, base:280.46, color:'text-amber-300', hex:'#fbbf24', radius:24 },
+      { name:'Luna', icon:'☽', meaning:'Lo que necesitás para sentirte a salvo: humor, memoria, cuerpo.', period:27.322, base:218.32, color:'text-slate-200', hex:'#e2e8f0', radius:29 },
+      { name:'Mercurio', icon:'☿', meaning:'Cómo pensás, hablás e intercambiás información.', period:87.969, base:252.25, color:'text-sky-300', hex:'#7dd3fc', radius:34, retro:116 },
+      { name:'Venus', icon:'♀', meaning:'Qué valorás, cómo te vinculás y qué te resulta bello o digno.', period:224.701, base:181.98, color:'text-pink-300', hex:'#f9a8d4', radius:38, retro:584 },
+      { name:'Marte', icon:'♂', meaning:'Cómo actuás, deseás y marcás un límite.', period:686.98, base:355.43, color:'text-red-300', hex:'#f87171', radius:42, retro:780 },
+      { name:'Júpiter', icon:'♃', meaning:'Dónde buscás sentido, crecimiento y una confianza más amplia.', period:4332.589, base:34.35, color:'text-amber-200', hex:'#fcd34d', radius:45, retro:399 },
+      { name:'Saturno', icon:'♄', meaning:'Dónde el tiempo pide forma, límite y responsabilidad.', period:10759.22, base:49.94, color:'text-stone-300', hex:'#d6d3d1', radius:46, retro:378 }
     ];
     // Fechas globales de referencia; la mejor fecha local puede variar algunos días.
     const alignmentEvents = [
@@ -388,9 +444,9 @@
     function getPlanetReading(planet) {
       const expression = signExpressions[planet.sign.id];
       const movement = planet.retrograde
-        ? 'Su movimiento retrógrado invita a revisar esta área antes de avanzar.'
-        : 'Su movimiento directo favorece expresarla de forma más inmediata.';
-      return `En ${planet.sign.name}, esta energía invita a ${expression}. ${movement}`;
+        ? 'En retrógrado, esa función se lee hacia adentro: revisar, repetir o precisar antes de avanzar.'
+        : 'En directo, esa función se expresa hacia afuera, con menos fricción aparente.';
+      return `En ${planet.sign.name}, invita a ${expression}. ${movement}`;
     }
 
     function renderPlanets() {
@@ -448,7 +504,14 @@
       const age = (((date.getTime() - knownNewMoon) / dayMs) % synodicMonth + synodicMonth) % synodicMonth;
       const index = Math.floor((age / synodicMonth) * 8 + .5) % 8;
       const phases = [
-        ['Luna Nueva','🌑','Sembrá intenciones y dejá espacio para una dirección nueva.'],['Luna Creciente','🌒','Elegí un primer paso pequeño y sostenelo con curiosidad.'],['Cuarto Creciente','🌓','Tomá impulso: ajustá el plan sin abandonar lo que importa.'],['Gibosa Creciente','🌔','Afiná detalles y prepará lo que pronto estará listo para mostrarse.'],['Luna Llena','🌕','Observá resultados, celebrá avances y reconocé lo que pide cierre.'],['Gibosa Menguante','🌖','Compartí aprendizajes y empezá a soltar lo que ya cumplió su función.'],['Cuarto Menguante','🌗','Revisá, simplificá y despejá lo innecesario antes del próximo ciclo.'],['Luna Menguante','🌘','Descansá, integrá y evitá forzar respuestas que necesitan silencio.']
+        ['Luna Nueva','🌑','Capítulo que empieza: todavía no se ve el resultado. Buen momento para nombrar una intención, no para exigir pruebas.'],
+        ['Luna Creciente','🌒','El ciclo toma cuerpo. Un primer paso pequeño vale más que un plan perfecto.'],
+        ['Cuarto Creciente','🌓','La tensión útil: hay que ajustar el rumbo sin abandonar lo que ya se sembró.'],
+        ['Gibosa Creciente','🌔','Afina y prepara. Lo que está creciendo pide detalle, no un nuevo comienzo.'],
+        ['Luna Llena','🌕','Culminación: se ve lo que el mes hizo visible. Observá, nombrá, no fuerces un cierre que todavía no llegó.'],
+        ['Gibosa Menguante','🌖','Empieza la cosecha interior. Compartí lo aprendido y soltá lo que ya cumplió su función.'],
+        ['Cuarto Menguante','🌗','Simplificá. El ciclo pide menos ruido antes de volver a oscurecerse.'],
+        ['Luna Menguante','🌘','Descanso e integración. No es el momento de forzar respuestas que necesitan silencio.']
       ];
       const illumination = Math.round((1 - Math.cos(2 * Math.PI * age / synodicMonth)) / 2 * 100);
       return { name:phases[index][0], icon:phases[index][1], advice:phases[index][2], illumination, index };
@@ -461,36 +524,76 @@
       document.querySelector('#moonAdvice').textContent = moon.advice;
       const growing = moon.index > 0 && moon.index < 4, full = moon.index === 4, resting = moon.index > 4;
       const cards = [
-        { icon:'↗', title:'Negocios / Dinero', tag:growing?'Avanzar':resting?'Revisar':'Planificar', text:growing?'Buen pulso para presentar, negociar y dar visibilidad a una idea.':resting?'Auditá gastos, renegociá condiciones y cerrá pendientes antes de expandirte.':'Definí prioridades y números; esperá un poco antes de comprometer grandes recursos.' },
-        { icon:'♡', title:'Amor / Relaciones', tag:full?'Conversar':resting?'Reparar':'Acercarse', text:full?'Las emociones están visibles: hablá con honestidad y escuchá sin apurarte a responder.':resting?'Una buena etapa para soltar viejas defensas y reparar desde límites claros.':'Creá un gesto nuevo, expresá curiosidad y dejá que el vínculo marque su propio ritmo.' },
-        { icon:'✦', title:'Inicio de proyectos', tag:growing?'Impulsar':resting?'Refinar':'Sembrar', text:growing?'Convertí la intención en un prototipo: algo concreto, imperfecto y en movimiento.':resting?'Editá y simplificá. El próximo comienzo será más fuerte con menos ruido.':'Escribí la intención, el primer hito y la razón por la que vale la pena empezar.' }
+        { icon:'↗', title:'Negocios / Dinero', tag:growing?'Avanzar':resting?'Revisar':'Planificar', text:growing?'El ciclo favorece mostrar, negociar y darle visibilidad a algo que ya tiene forma.':resting?'Mejor auditar, renegociar y cerrar pendientes que abrir una expansión grande.':'Definí números y prioridades; el compromiso grande puede esperar a que el mes gane luz.' },
+        { icon:'♡', title:'Vínculos', tag:full?'Conversar':resting?'Reparar':'Acercarse', text:full?'Lo emocional está más visible: hablá con honestidad y escuchá sin apurarte a cerrar.':resting?'Buena etapa para soltar defensas viejas y reparar con límites claros, no con culpas.':'Un gesto nuevo alcanza. Dejá que el vínculo marque su ritmo; no lo leas como un veredicto.' },
+        { icon:'✦', title:'Proyectos', tag:growing?'Impulsar':resting?'Refinar':'Sembrar', text:growing?'Convertí la intención en algo concreto, aunque sea imperfecto. El ciclo pide movimiento.':resting?'Editá y simplificá. El próximo comienzo será más nítido con menos ruido.':'Escribí la intención, el primer hito y por qué vale la pena. Todavía no hace falta el anuncio público.' }
       ];
       document.querySelector('#adviceCards').innerHTML = cards.map(c => `<article class="glass rounded-3xl border border-white/10 p-7 transition hover:border-violet-400/30"><div class="flex items-center justify-between"><span class="text-3xl text-violet-300">${c.icon}</span><span class="rounded-full bg-violet-400/10 px-3 py-1 text-xs font-semibold text-violet-300">${c.tag}</span></div><h3 class="mt-8 font-display text-2xl text-parchment">${c.title}</h3><p class="mt-4 text-sm leading-relaxed text-slate-400">${c.text}</p></article>`).join('');
     }
 
     function renderZodiacGrid() {
-      document.querySelector('#zodiacGrid').innerHTML = zodiacSigns.map(s => `<button class="zodiac-card group relative min-h-52 overflow-hidden rounded-3xl border border-white/10 bg-white/[.035] p-5 text-left transition duration-300 hover:-translate-y-1.5 hover:border-amber-400/35 hover:shadow-glow focus:outline-none focus:ring-2 focus:ring-amber-400" data-sign="${s.id}" aria-label="Ver información de ${s.name}"><span class="block font-display text-5xl text-amber-300 transition duration-300 group-hover:scale-110">${s.glyph}</span><span class="mt-6 block font-display text-2xl text-parchment">${s.name}</span><span class="mt-1 block text-xs leading-relaxed text-slate-500">${s.dates}</span><span class="mt-4 inline-flex rounded-full border px-2.5 py-1 text-[11px] font-semibold ${elementStyles[s.element]}">${s.element}</span></button>`).join('');
+      document.querySelector('#zodiacGrid').innerHTML = zodiacSigns.map(s => `<button class="zodiac-card group relative min-h-52 overflow-hidden rounded-3xl border border-white/10 bg-white/[.035] p-5 text-left transition duration-300 hover:-translate-y-1.5 hover:border-amber-400/35 hover:shadow-glow focus:outline-none focus:ring-2 focus:ring-amber-400" data-sign="${s.id}" aria-label="Ver información de ${s.name}"><span class="block font-display text-5xl text-amber-300 transition duration-300 group-hover:scale-110">${s.glyph}</span><span class="mt-6 block font-display text-2xl text-parchment">${s.name}</span><span class="mt-1 block text-xs leading-relaxed text-slate-500">${s.dates}</span><span class="mt-4 inline-flex rounded-full border px-2.5 py-1 text-[11px] font-semibold ${elementStyles[s.element]}">${s.element} · ${s.quality}</span></button>`).join('');
       document.querySelectorAll('[data-sign]').forEach(btn => btn.addEventListener('click', () => openModal(zodiacSigns.find(s => s.id === btn.dataset.sign))));
     }
 
     function openModal(sign) {
       lastFocusedElement = document.activeElement;
-      const meta = [['Elemento',sign.element],['Cualidad',sign.quality],['Regente',sign.ruler],['Símbolo',sign.symbol]];
-      document.querySelector('#modalContent').innerHTML = `<div class="flex items-start gap-5"><span class="font-display text-7xl text-amber-300">${sign.glyph}</span><div><p class="text-sm uppercase tracking-[.18em] text-violet-300">${sign.dates}</p><h2 id="modalTitle" class="mt-1 font-display text-4xl text-parchment sm:text-5xl">${sign.name}</h2></div></div><div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">${meta.map(([k,v]) => `<div class="rounded-2xl border border-white/10 bg-white/[.035] p-4"><p class="text-[10px] uppercase tracking-widest text-slate-500">${k}</p><p class="mt-1 text-sm font-semibold text-slate-200">${v}</p></div>`).join('')}</div><div class="my-8 h-px bg-gradient-to-r from-amber-400/40 via-white/10 to-transparent"></div><h3 class="font-display text-2xl text-parchment">Esencia del signo</h3><p class="mt-3 leading-relaxed text-slate-300">${sign.description}</p><div class="mt-8 grid gap-6 sm:grid-cols-2"><div class="rounded-2xl border border-emerald-400/15 bg-emerald-400/5 p-5"><h3 class="font-semibold text-emerald-300">Fortalezas</h3><ul class="mt-4 space-y-3">${sign.strengths.map(x => `<li class="flex gap-3 text-sm text-slate-300"><span class="text-emerald-400">●</span>${x}</li>`).join('')}</ul></div><div class="rounded-2xl border border-amber-400/15 bg-amber-400/5 p-5"><h3 class="font-semibold text-amber-300">Desafíos</h3><ul class="mt-4 space-y-3">${sign.weaknesses.map(x => `<li class="flex gap-3 text-sm text-slate-300"><span class="text-amber-400">●</span>${x}</li>`).join('')}</ul></div></div><blockquote class="mt-8 border-l-2 border-amber-400 pl-5 font-display text-xl italic text-slate-300">“${sign.phrase}”</blockquote>`;
+      const meta = [
+        ['Elemento', sign.element],
+        ['Ritmo', sign.quality],
+        ['Regente', sign.ruler],
+        ['Símbolo', sign.symbol]
+      ];
+      document.querySelector('#modalContent').innerHTML = `
+        <div class="flex items-start gap-5">
+          <span class="font-display text-7xl text-amber-300">${sign.glyph}</span>
+          <div>
+            <p class="text-sm uppercase tracking-[.18em] text-violet-300">${sign.dates}</p>
+            <h2 id="modalTitle" class="mt-1 font-display text-4xl text-parchment sm:text-5xl">${sign.name}</h2>
+            <p class="mt-2 text-sm text-slate-400">${sign.element} ${sign.quality.toLowerCase()} · regente tradicional: ${sign.ruler}</p>
+          </div>
+        </div>
+        <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">${meta.map(([k,v]) => `<div class="rounded-2xl border border-white/10 bg-white/[.035] p-4"><p class="text-[10px] uppercase tracking-widest text-slate-500">${k}</p><p class="mt-1 text-sm font-semibold text-slate-200">${v}</p></div>`).join('')}</div>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+          <p class="rounded-2xl border border-white/10 bg-white/[.03] p-4 text-xs leading-relaxed text-slate-400"><span class="font-semibold text-slate-300">${sign.element}.</span> ${elementHints[sign.element]}</p>
+          <p class="rounded-2xl border border-white/10 bg-white/[.03] p-4 text-xs leading-relaxed text-slate-400"><span class="font-semibold text-slate-300">${sign.quality}.</span> ${qualityHints[sign.quality]}</p>
+        </div>
+        <div class="my-8 h-px bg-gradient-to-r from-amber-400/40 via-white/10 to-transparent"></div>
+        <h3 class="font-display text-2xl text-parchment">Cómo se lee</h3>
+        <p class="mt-3 leading-relaxed text-slate-300">${sign.description}</p>
+        <div class="mt-8 grid gap-6 sm:grid-cols-2">
+          <div class="rounded-2xl border border-emerald-400/15 bg-emerald-400/5 p-5"><h3 class="font-semibold text-emerald-300">Cuando funciona</h3><ul class="mt-4 space-y-3">${sign.strengths.map(x => `<li class="flex gap-3 text-sm text-slate-300"><span class="text-emerald-400">●</span>${x}</li>`).join('')}</ul></div>
+          <div class="rounded-2xl border border-amber-400/15 bg-amber-400/5 p-5"><h3 class="font-semibold text-amber-300">Cuando se tensa</h3><ul class="mt-4 space-y-3">${sign.weaknesses.map(x => `<li class="flex gap-3 text-sm text-slate-300"><span class="text-amber-400">●</span>${x}</li>`).join('')}</ul></div>
+        </div>
+        <blockquote class="mt-8 border-l-2 border-amber-400 pl-5 font-display text-xl italic text-slate-300">“${sign.phrase}”</blockquote>
+        <p class="mt-6 text-xs leading-relaxed text-slate-500">El signo solar es un capítulo del año, no toda la persona. Una carta natal suma Luna, ascendente, casas y aspectos.</p>`;
       const modal = document.querySelector('#signModal'); modal.classList.remove('hidden'); modal.classList.add('flex'); document.body.style.overflow = 'hidden'; document.querySelector('#closeModal').focus();
     }
     function closeModal() { const modal = document.querySelector('#signModal'); modal.classList.add('hidden'); modal.classList.remove('flex'); document.body.style.overflow = ''; lastFocusedElement?.focus(); }
 
-    const horoscopeTemplates = {
-      daily: ['Una conversación breve puede ordenar una duda que venías ampliando. Priorizá lo concreto y dejá una pausa antes de responder.','Tu energía pide foco: elegí una tarea que puedas terminar hoy y permití que ese avance sea suficiente.','Algo cotidiano trae una señal útil. Escuchá el cuerpo, revisá tus límites y hacé lugar a una alegría sencilla.'],
-      monthly: ['Este mes propone revisar la forma en que administrás tu energía. Lo que simplifiques ahora abrirá espacio para una decisión más auténtica.','Un ciclo de vínculos y acuerdos gana protagonismo. Expresá lo que necesitás con claridad, sin convertir la armonía en silencio.','La constancia será más valiosa que la intensidad. Construí sobre lo que ya funciona y soltá la urgencia de tener todo resuelto.']
-    };
     function renderHoroscope() {
-      const select = document.querySelector('#horoscopeSign'); const sign = zodiacSigns.find(s => s.id === select.value) || getCurrentSign();
-      select.value = sign.id; const seed = (new Date().getDate() + zodiacSigns.indexOf(sign) + (activePeriod === 'monthly' ? 7 : 0)) % 3;
-      document.querySelector('#horoscopeGlyph').textContent = sign.glyph; document.querySelector('#horoscopeTitle').textContent = `${sign.name} · ${activePeriod === 'daily' ? 'Hoy' : 'Este mes'}`;
-      document.querySelector('#horoscopeText').textContent = horoscopeTemplates[activePeriod][seed];
-      document.querySelectorAll('.period-btn').forEach(b => { const active = b.dataset.period === activePeriod; b.className = `period-btn rounded-full px-4 py-2 text-sm font-semibold transition ${active ? 'bg-amber-400 text-slate-950' : 'text-slate-400 hover:text-white'}`; });
+      const select = document.querySelector('#horoscopeSign');
+      const sign = zodiacSigns.find(s => s.id === select.value) || getCurrentSign();
+      select.value = sign.id;
+      const expression = signExpressions[sign.id];
+      const seed = (new Date().getDate() + zodiacSigns.indexOf(sign) + (activePeriod === 'monthly' ? 7 : 0)) % 3;
+      const daily = [
+        `Hoy el acento de ${sign.name} está en ${expression}. Una conversación concreta puede ordenar lo que venías ampliando: priorizá un hecho, no una teoría.`,
+        `El día pide un gesto propio de ${sign.name}: ${expression}, pero en una sola tarea que puedas terminar. El avance chico cuenta más que el plan perfecto.`,
+        `Algo cotidiano puede mostrarte el patrón de ${sign.name}. Escuchá el cuerpo, marcá un límite y dejá una pausa antes de responder.`
+      ];
+      const monthly = [
+        `Este mes, ${sign.name} invita a ${expression} sin convertirlo en un destino. Revisá cómo administrás esa función: lo que simplifiques ahora deja espacio para una decisión más tuya.`,
+        `El mes pone en juego el estilo de ${sign.name} —${sign.element.toLowerCase()} ${sign.quality.toLowerCase()}— sobre todo en vínculos y acuerdos. Decí lo que necesitás; la armonía no puede ser silencio.`,
+        `Para ${sign.name}, la constancia va a servir más que la intensidad. Construí sobre lo que ya funciona y soltá la urgencia de tener todo resuelto.`
+      ];
+      document.querySelector('#horoscopeGlyph').textContent = sign.glyph;
+      document.querySelector('#horoscopeTitle').textContent = `${sign.name} · ${activePeriod === 'daily' ? 'Hoy' : 'Este mes'}`;
+      document.querySelector('#horoscopeText').textContent = (activePeriod === 'daily' ? daily : monthly)[seed];
+      document.querySelectorAll('.period-btn').forEach(b => {
+        const active = b.dataset.period === activePeriod;
+        b.className = `period-btn rounded-full px-4 py-2 text-sm font-semibold transition ${active ? 'bg-amber-400 text-slate-950' : 'text-slate-400 hover:text-white'}`;
+      });
     }
 
     function initializeApp() {
