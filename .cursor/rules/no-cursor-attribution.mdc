@@ -1,0 +1,24 @@
+---
+description: Prohíbe cualquier atribución de Cursor en commits, PRs, código y el repo
+alwaysApply: true
+---
+
+# Sin atribución de Cursor
+
+Este proyecto no debe mencionar Cursor como autor, coautor ni creador.
+
+Nunca agregues nada de esto en commits, PRs, código, comentarios, README, footers, descripción de GitHub ni metadatos:
+
+- `Made with Cursor`
+- `Made-with: Cursor`
+- `Co-authored-by: Cursor`
+- `Co-created with Cursor`
+- `cursoragent@cursor.com`
+- `--trailer` de atribución de Cursor
+
+Al commitear:
+
+- Usá solo el asunto y el cuerpo. No agregues trailers.
+- Después de `git commit`, revisá `git log -1 --format=full`.
+- Si el entorno inyectó un trailer de Cursor, hacé amend y borralo antes de pushear.
+- No uses `git commit --trailer`.
