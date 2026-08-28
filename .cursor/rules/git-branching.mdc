@@ -1,0 +1,48 @@
+---
+description: Flujo Git — main/develop, naming de ramas, PRs y backport automático
+alwaysApply: true
+---
+
+# Git Branching Workflow
+
+## Ramas principales
+
+- `main`: producción. Solo recibe merges vía PR desde `release/*` o `hotfix/*`.
+- `develop`: integración. Solo recibe merges vía PR desde `feature/*` (y backports de `release/*` / `hotfix/*`).
+
+Nunca commitear ni pushear directo a `main` o `develop`. Todo merge a esas ramas es vía PR, sin excepciones.
+
+## Naming (obligatorio)
+
+- Feature: `feature/<descripcion-corta-en-kebab-case>` — ej: `feature/login-google`
+- Release: `release/<major>.<minor>.<patch>` — ej: `release/1.4.0`
+- Hotfix: `hotfix/<descripcion-corta-en-kebab-case>` — ej: `hotfix/fix-null-pointer-checkout`
+- Backport (solo si hay conflictos): `backport/<version-o-descripcion>` — ej: `backport/1.4.0`
+
+## Feature
+
+1. Desde `develop`: `git checkout develop && git pull && git checkout -b feature/<nombre>`
+2. Mergear a `develop` vía PR. Nunca merge directo.
+
+## Release
+
+1. Desde `develop` cuando esté listo para salir: `git checkout develop && git pull && git checkout -b release/<major>.<minor>.<patch>`
+2. Solo fixes menores/cosméticos. No features nuevas.
+3. Mergear a `main` vía PR.
+4. Inmediatamente después, backport a `develop`:
+   - Sin conflictos: PR de `release/<version>` → `develop`.
+   - Con conflictos: crear `backport/<version>` desde `release/<version>`, resolver ahí, PR a `develop` desde esa rama.
+
+## Hotfix
+
+1. Desde `main`: `git checkout main && git pull && git checkout -b hotfix/<nombre>`
+2. Mergear a `main` vía PR.
+3. Backport obligatorio e inmediato a `develop` (mismo criterio que release).
+
+## Cierre de release/hotfix
+
+No se considera cerrado hasta que el PR de backport a `develop` exista y esté mergeado.
+
+## Automatización (agente)
+
+Al detectar un merge de `release/*` o `hotfix/*` a `main`, crear el backport (rama `backport/*` si hay conflictos) y abrir el PR a `develop` sin esperar instrucción explícita.

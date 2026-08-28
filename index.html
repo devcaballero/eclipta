@@ -26,33 +26,125 @@
   </script>
   <style>
     :root { color-scheme: dark; }
+    html { scroll-padding-top: 5.5rem; }
     body { background: #070b1a; }
     .star-field {
-      background-image: radial-gradient(circle at 18% 20%, rgba(245,158,11,.12) 0 1px, transparent 2px),
-        radial-gradient(circle at 78% 34%, rgba(255,255,255,.17) 0 1px, transparent 2px),
-        radial-gradient(circle at 35% 78%, rgba(167,139,250,.16) 0 1px, transparent 2px);
-      background-size: 93px 93px, 137px 137px, 181px 181px;
+      background-image: radial-gradient(circle at 18% 20%, rgba(245,158,11,.14) 0 1px, transparent 2px),
+        radial-gradient(circle at 78% 34%, rgba(255,255,255,.2) 0 1px, transparent 2px),
+        radial-gradient(circle at 35% 78%, rgba(167,139,250,.18) 0 1px, transparent 2px),
+        radial-gradient(circle at 62% 12%, rgba(255,255,255,.14) 0 1px, transparent 2px),
+        radial-gradient(circle at 8% 58%, rgba(253,230,138,.12) 0 1px, transparent 2px);
+      background-size: 93px 93px, 137px 137px, 181px 181px, 71px 71px, 113px 113px;
     }
     .glass { background: linear-gradient(145deg, rgba(30,27,75,.76), rgba(15,23,42,.7)); backdrop-filter: blur(16px); }
+    .glass.glass-open {
+      background: linear-gradient(145deg, rgba(30,27,75,.1), rgba(15,23,42,.06));
+      backdrop-filter: none;
+    }
     body > main, body > footer { position: relative; z-index: 1; }
     .twinkling-stars { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
     .twinkle-star {
       position: absolute; width: var(--size); height: var(--size); border-radius: 999px;
-      background: rgba(255,255,255,.95); box-shadow: 0 0 calc(var(--size) * 3) rgba(191,219,254,.65);
+      background: var(--star-color, #fff);
+      box-shadow:
+        0 0 calc(var(--size) * 2.2) var(--star-color, #fff),
+        0 0 calc(var(--size) * 7) color-mix(in srgb, var(--star-color, #fff) 70%, transparent),
+        0 0 calc(var(--size) * 14) color-mix(in srgb, var(--star-color, #fff) 28%, transparent);
       opacity: var(--min-opacity); animation: twinkle var(--duration) ease-in-out var(--delay) infinite alternate;
-      will-change: opacity, transform;
+      will-change: opacity, transform, filter;
     }
-    .hero-orbiter { position: absolute; z-index: 5; border-radius: 999px; pointer-events: none; will-change: transform; }
-    .hero-orbiter.outer { inset: 0; animation: orbitForward 22s linear infinite; }
-    .hero-orbiter.middle { inset: 10%; animation: orbitReverse 16s linear infinite; }
-    .hero-orbiter.inner { inset: 22%; animation: orbitForward 11s linear infinite; }
+    .hero-orbit-stage {
+      position: relative;
+      width: 22rem;
+      height: 22rem;
+      flex-shrink: 0;
+    }
+    .hero-ring, .hero-core, .hero-orbiter {
+      position: absolute; border-radius: 50%;
+    }
+    .hero-ring { pointer-events: none; }
+    .hero-ring-outer, .hero-orbiter.outer { inset: 0; }
+    .hero-ring-mid, .hero-orbiter.middle { inset: 10%; }
+    .hero-ring-outer { border: 1px solid rgba(245,158,11,.2); }
+    .hero-ring-mid { border: 1px dashed rgba(196,181,253,.2); }
+    .hero-core, .hero-orbiter.inner { inset: 22%; }
+    .hero-core {
+      z-index: 4; display: grid; place-items: center; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.1);
+      background: linear-gradient(to bottom right, rgba(139,92,246,.2), #1e1b4b, rgba(245,158,11,.1));
+      box-shadow: 0 0 80px rgba(124,58,237,.18);
+      transition: background .4s ease, border-color .4s ease, box-shadow .4s ease;
+    }
+    .hero-core.is-season {
+      border-color: rgba(253, 230, 138, .9);
+      background:
+        radial-gradient(circle at 32% 22%, rgba(255, 237, 160, .55), transparent 52%),
+        linear-gradient(160deg, rgba(196, 130, 24, .88), rgba(78, 50, 14, .94) 48%, rgba(42, 28, 12, .96));
+      box-shadow:
+        0 0 0 1px rgba(253, 230, 138, .4),
+        0 0 70px rgba(245, 158, 11, .42),
+        inset 0 1px 0 rgba(255, 251, 235, .35);
+    }
+    .hero-core.is-season::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 3; border-radius: inherit; padding: 2px;
+      pointer-events: none;
+      background: conic-gradient(
+        from var(--season-shine),
+        rgba(245,158,11,0) 0deg 48deg,
+        rgba(253,230,138,.4) 70deg,
+        #fffbeb 88deg,
+        #fbbf24 108deg,
+        rgba(245,158,11,0) 142deg 360deg
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: seasonBorderShine 5.5s linear infinite;
+    }
+    .hero-core.is-season::after {
+      content: '';
+      position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none;
+      background: linear-gradient(115deg, transparent 28%, rgba(255, 251, 235, .3) 48%, transparent 68%);
+      background-size: 220% 100%;
+      animation: seasonFillShimmer 7.5s ease-in-out infinite;
+    }
+    .hero-core.is-season .hero-sign-hit { z-index: 1; }
+    .hero-orbiter { z-index: 5; pointer-events: none; }
+    .hero-orbiter.outer { animation: orbitForward 22s linear infinite; }
+    .hero-orbiter.middle { animation: orbitReverse 16s linear infinite; }
+    .hero-orbiter.inner { animation: orbitForward 11s linear infinite; }
+    .hero-sign-hit {
+      display: grid; width: 100%; height: 100%; place-items: center;
+      border-radius: 50%; position: relative;
+    }
+    .hero-sign-glyph {
+      display: grid; width: 1em; height: 1em; place-items: center;
+      font-family: Georgia, Cambria, 'Times New Roman', 'Segoe UI Symbol', serif;
+      font-size: clamp(3.6rem, 7vw, 5.4rem); line-height: 1; font-variant-emoji: text;
+      transition: transform .3s ease;
+    }
+    .hero-sign-hit:hover .hero-sign-glyph, .hero-sign-hit:focus-visible .hero-sign-glyph { transform: scale(1.05); }
+    .hero-sign-label {
+      position: absolute; left: 50%; bottom: 16%;
+      width: max-content; max-width: 90%;
+      transform: translateX(-50%);
+      text-align: center;
+    }
+    .hero-sign-hint {
+      position: absolute; left: 50%; bottom: 7%;
+      transform: translateX(-50%);
+      opacity: 0; pointer-events: none; transition: opacity .2s ease;
+    }
+    .hero-sign-hit:hover .hero-sign-hint, .hero-sign-hit:focus-visible .hero-sign-hint { opacity: 1; }
     .orbit-star { position: absolute; display: grid; place-items: center; line-height: 1; animation: orbitShimmer 1.8s ease-in-out infinite alternate; }
     .orbit-star.at-top { left: 50%; top: 0; transform: translate(-50%,-50%); }
     .orbit-star.at-left { left: 0; top: 50%; transform: translate(-50%,-50%); }
     .orbit-star.at-diagonal { left: 85.35%; top: 85.35%; transform: translate(-50%,-50%); }
     .orbit-map { background: radial-gradient(circle, rgba(245,158,11,.08), transparent 55%); }
-    .orbit-line { position: absolute; left: 50%; top: 50%; aspect-ratio: 1; transform: translate(-50%,-50%); border: 1px solid rgba(148,163,184,.13); border-radius: 999px; }
+    .orbit-line { position: absolute; left: 50%; top: 50%; aspect-ratio: 1; transform: translate(-50%,-50%); border: 2px solid rgba(255,255,255,.38); border-radius: 999px; }
     .celestial-body { position: absolute; z-index: 4; transform: translate(-50%,-50%); }
+    .celestial-body:hover, .celestial-body:focus-visible { z-index: 40; }
     .celestial-body .body-dot { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
     .celestial-body:hover .body-dot, .celestial-body:focus-visible .body-dot { transform: scale(1.18); border-color: rgba(255,255,255,.7); box-shadow: 0 0 24px var(--planet-glow); }
     .planet-tooltip { position: absolute; left: 50%; bottom: calc(100% + 12px); z-index: 20; width: max-content; max-width: 240px; transform: translate(-50%,8px); border: 1px solid rgba(245,158,11,.3); border-radius: 14px; background: rgba(7,11,26,.96); padding: 10px 12px; color: #e2e8f0; font-size: 12px; line-height: 1.45; text-align: left; box-shadow: 0 12px 35px rgba(0,0,0,.4); opacity: 0; visibility: hidden; transition: opacity .18s ease, transform .18s ease, visibility .18s; pointer-events: none; }
@@ -62,15 +154,96 @@
     .celestial-body.edge-right .planet-tooltip { left: 100%; transform: translate(-100%,8px); }
     .celestial-body.edge-right:hover .planet-tooltip, .celestial-body.edge-right:focus-visible .planet-tooltip { transform: translate(-100%,0); }
     .zodiac-marker { position: absolute; z-index: 2; transform: translate(-50%,-50%); color: rgba(226,232,240,.62); font-family: Georgia, serif; font-size: clamp(.75rem, 2.3vw, 1rem); }
+    .zodiac-marker.is-viewed { color: #fbbf24; text-shadow: 0 0 12px rgba(245,158,11,.4); }
+    .zodiac-marker.is-season:not(.is-viewed) { color: #c4b5fd; }
+    .sign-switch {
+      display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); color: #cbd5e1;
+      font-family: Georgia, Cambria, 'Times New Roman', serif; font-size: 1.15rem; line-height: 1;
+      transition: border-color .2s ease, background .2s ease, color .2s ease, transform .2s ease;
+    }
+    .sign-switch:hover, .sign-switch:focus-visible { border-color: rgba(245,158,11,.45); color: #fde68a; outline: none; }
+    .sign-switch.is-active { background: rgba(245,158,11,.16); border-color: rgba(245,158,11,.55); color: #fbbf24; }
+    .sign-switch.is-season:not(.is-active) { box-shadow: inset 0 0 0 1px rgba(167,139,250,.5); }
+    .carousel-dot {
+      display: flex; flex: 1 0 auto; flex-direction: column; align-items: center; justify-content: center; gap: .1rem;
+      min-width: 2.15rem; max-width: 3.1rem; padding: .35rem .1rem; border-radius: .85rem;
+      border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); color: #94a3b8;
+      transition: border-color .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .carousel-dot .glyph { font-family: Georgia, Cambria, 'Times New Roman', serif; font-size: 1rem; line-height: 1; }
+    .carousel-dot .month { font-size: .58rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .carousel-dot:hover, .carousel-dot:focus-visible { border-color: rgba(245,158,11,.4); color: #fde68a; outline: none; }
+    .carousel-dot.is-active { color: #e2e8f0; border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.07); }
+    .carousel-dot.is-season { color: #fbbf24; border-color: rgba(245,158,11,.6); background: rgba(245,158,11,.14); }
+    .carousel-dot.is-season.is-active { box-shadow: 0 0 18px rgba(245,158,11,.4); }
+    .carousel-dots { display: flex; flex: 1; flex-wrap: nowrap; gap: .25rem; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+    .carousel-dots::-webkit-scrollbar { display: none; }
+    .carousel-card {
+      display: flex; min-height: 24.5rem; flex-direction: column; position: relative;
+      transition: border-color .35s ease, box-shadow .35s ease, background .35s ease;
+    }
+    .carousel-card.is-season {
+      overflow: hidden;
+      border-color: rgba(253, 230, 138, .85);
+      backdrop-filter: blur(10px);
+      background:
+        radial-gradient(110% 80% at 6% -8%, rgba(255, 237, 160, .5), transparent 52%),
+        radial-gradient(80% 70% at 100% 110%, rgba(245, 158, 11, .28), transparent 46%),
+        linear-gradient(158deg, rgba(196, 130, 24, .78), rgba(78, 50, 14, .88) 42%, rgba(42, 28, 12, .92));
+      box-shadow:
+        0 0 0 1px rgba(253, 230, 138, .35),
+        0 0 70px rgba(245, 158, 11, .38),
+        inset 0 1px 0 rgba(255, 251, 235, .35);
+    }
+    .carousel-card.is-season::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 2; border-radius: inherit; padding: 1.5px;
+      pointer-events: none;
+      background: conic-gradient(
+        from var(--season-shine),
+        rgba(245,158,11,0) 0deg 48deg,
+        rgba(253,230,138,.35) 70deg,
+        #fffbeb 88deg,
+        #fbbf24 108deg,
+        rgba(245,158,11,0) 142deg 360deg
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: seasonBorderShine 5.5s linear infinite;
+    }
+    .carousel-card.is-season::after {
+      content: '';
+      position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none;
+      background: linear-gradient(115deg, transparent 28%, rgba(255, 251, 235, .28) 48%, transparent 68%);
+      background-size: 220% 100%;
+      animation: seasonFillShimmer 7.5s ease-in-out infinite;
+    }
+    .carousel-card.is-season > * { position: relative; z-index: 1; }
+    .carousel-card.is-season #seasonDates { color: #fcd34d; }
+    .carousel-progress { transform: scaleX(0); transform-origin: left center; animation: carouselFill 10s linear; }
+    .carousel-progress.is-paused { animation-play-state: paused; }
+    @keyframes carouselFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @property --season-shine {
+      syntax: '<angle>';
+      inherits: false;
+      initial-value: 0deg;
+    }
+    @keyframes seasonBorderShine { to { --season-shine: 360deg; } }
+    @keyframes seasonFillShimmer { 0%, 100% { background-position: 120% 0; } 50% { background-position: -20% 0; } }
     .zodiac-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; opacity: 0; background: radial-gradient(circle at 50% 0%, rgba(245,158,11,.17), transparent 62%); transition: opacity .3s ease; pointer-events: none; }
     .zodiac-card:hover::after { opacity: 1; }
     .modal-panel { animation: modalIn .25s ease-out; }
     @keyframes modalIn { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    @keyframes twinkle { from { opacity: var(--min-opacity); transform: scale(.75); } to { opacity: var(--max-opacity); transform: scale(1.2); } }
-    @keyframes orbitForward { to { transform: rotate(360deg); } }
-    @keyframes orbitReverse { to { transform: rotate(-360deg); } }
+    @keyframes twinkle {
+      from { opacity: var(--min-opacity); transform: scale(.7); filter: brightness(.9); }
+      to { opacity: var(--max-opacity); transform: scale(1.45); filter: brightness(1.55); }
+    }
+    @keyframes orbitForward { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes orbitReverse { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
     @keyframes orbitShimmer { from { opacity: .58; filter: drop-shadow(0 0 2px currentColor); } to { opacity: 1; filter: drop-shadow(0 0 8px currentColor); } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } .twinkle-star { animation: none !important; opacity: .45; } .hero-orbiter, .orbit-star { animation: none !important; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } .twinkle-star { animation: none !important; opacity: .45; } .hero-orbiter, .orbit-star { animation: none !important; } .carousel-progress { animation: none !important; transform: scaleX(1); } }
   </style>
 </head>
 <body class="star-field min-h-screen font-sans text-slate-100 antialiased selection:bg-amber-400 selection:text-slate-950">
@@ -89,8 +262,9 @@
       <div class="hidden items-center gap-8 text-sm text-slate-300 md:flex">
         <a class="transition hover:text-amber-300" href="#lectura">Cómo leemos</a>
         <a class="transition hover:text-amber-300" href="#cielo">Tu cielo</a>
-        <a class="transition hover:text-amber-300" href="#alineacion">Alineación</a>
         <a class="transition hover:text-amber-300" href="#momentos">Ciclo lunar</a>
+        <a class="transition hover:text-amber-300" href="#horoscopo">Horóscopo</a>
+        <a class="transition hover:text-amber-300" href="#alineacion">Alineación</a>
         <a class="transition hover:text-amber-300" href="#signos">Los signos</a>
       </div>
       <a href="#signos" class="rounded-full border border-amber-400/50 px-4 py-2 text-sm font-semibold text-amber-300 transition hover:bg-amber-400 hover:text-slate-950">Descubrir mi signo</a>
@@ -98,35 +272,53 @@
   </header>
 
   <main>
-    <section id="inicio" class="relative overflow-hidden px-5 pb-20 pt-16 lg:px-8 lg:pb-28 lg:pt-24">
-      <div class="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.15fr_.85fr]">
-        <div>
-          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-amber-400/25 bg-amber-400/10 px-4 py-2 text-xs font-semibold uppercase tracking-[.22em] text-amber-300">
-            <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400"></span> Signo de la temporada
-          </div>
-          <p id="seasonDates" class="mb-3 text-sm font-medium uppercase tracking-[.18em] text-violet-300"></p>
-          <h1 class="font-display text-5xl leading-none text-parchment sm:text-7xl lg:text-8xl">
-            Temporada de <span id="seasonName" class="text-amber-400"></span><span id="seasonGlyph" class="ml-3 inline-block text-4xl align-top sm:text-6xl"></span>
-          </h1>
-          <p id="seasonPhrase" class="mt-7 max-w-2xl font-display text-2xl italic leading-relaxed text-slate-300"></p>
-          <div id="seasonTraits" class="mt-8 flex flex-wrap gap-3"></div>
-          <div class="mt-10 flex flex-wrap gap-4">
-            <button id="seasonDetailBtn" class="rounded-full bg-amber-400 px-6 py-3 text-sm font-bold text-slate-950 shadow-glow transition hover:-translate-y-0.5 hover:bg-amber-300">Conocer este signo</button>
-            <a href="#cielo" class="rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/10">Ver mapa planetario ↓</a>
-          </div>
+    <section id="inicio" class="relative overflow-hidden px-5 pb-20 pt-6 lg:px-8 lg:pb-28 lg:pt-8">
+      <div class="mx-auto max-w-7xl">
+        <div id="heroBadge" class="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-400/25 bg-amber-400/10 px-4 py-2 text-xs font-semibold uppercase tracking-[.22em] text-amber-300">
+          <span id="heroBadgeDot" class="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400"></span>
+          <span id="heroBadgeText">Signo de la temporada</span>
         </div>
-        <div class="relative mx-auto aspect-square w-full max-w-md">
-          <div class="absolute inset-0 animate-[spin_60s_linear_infinite] rounded-full border border-amber-400/20"></div>
-          <div class="absolute inset-[10%] animate-[spin_42s_linear_infinite_reverse] rounded-full border border-dashed border-violet-300/20"></div>
-          <div class="absolute inset-[22%] rounded-full border border-white/10 bg-gradient-to-br from-violet-500/20 via-indigo-950 to-amber-400/10 shadow-[0_0_80px_rgba(124,58,237,.18)]"></div>
-          <button id="heroSignVisual" class="group absolute inset-[22%] z-10 flex flex-col items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-4 focus-visible:ring-offset-slate-950" aria-label="Explorar el signo de la temporada">
-            <span id="heroGlyph" class="font-display text-[7rem] leading-none text-amber-300 drop-shadow-[0_0_25px_rgba(245,158,11,.35)] transition duration-300 group-hover:scale-110 sm:text-[9rem]">✦</span>
-            <span id="heroVisualLabel" class="mt-1 text-xs font-semibold uppercase tracking-[.2em] text-parchment">Temporada actual</span>
-            <span class="mt-2 text-[10px] text-slate-400 opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">Explorar signo</span>
-          </button>
-          <div class="hero-orbiter outer" aria-hidden="true"><span class="orbit-star at-top text-2xl text-amber-300">✦</span></div>
-          <div class="hero-orbiter middle" aria-hidden="true"><span class="orbit-star at-left text-xl text-sky-300">✦</span></div>
-          <div class="hero-orbiter inner" aria-hidden="true"><span class="orbit-star at-diagonal text-xl text-violet-300">✧</span></div>
+        <p id="skyNowLine" class="mb-8 text-sm leading-relaxed text-slate-400"></p>
+        <div class="grid items-start gap-10 lg:grid-cols-[minmax(0,1.2fr)_auto] lg:gap-14">
+          <div class="min-w-0">
+            <div id="horoscopeCarousel" aria-roledescription="carousel" aria-label="Horóscopo de cada signo">
+              <article id="carouselCard" class="carousel-card glass rounded-3xl border border-white/10 p-6 sm:p-7">
+                <p id="seasonDates" class="text-sm font-medium uppercase tracking-[.18em] text-violet-300"></p>
+                <h1 class="mt-2 font-display text-4xl leading-tight text-parchment sm:text-5xl">
+                  <span id="heroTitlePrefix">Temporada de </span><span id="seasonName" class="text-amber-400"></span><span id="seasonGlyph" class="ml-2 inline-block text-3xl align-middle sm:text-4xl"></span>
+                </h1>
+                <p id="heroSeasonNote" class="mt-3 hidden text-sm leading-relaxed text-violet-300"></p>
+                <p id="seasonPhrase" class="mt-4 font-display text-lg italic leading-relaxed text-slate-300 sm:text-xl"></p>
+                <div id="carouselText" class="mt-5 min-h-[7.5rem] flex-1 space-y-3 text-sm leading-relaxed text-slate-300"></div>
+                <div class="mt-auto pt-5" aria-hidden="true"><div class="h-[2px] overflow-hidden rounded-full bg-white/10"><div id="carouselProgress" class="carousel-progress h-full bg-amber-400"></div></div></div>
+              </article>
+              <div class="mt-4 flex items-center gap-2">
+                <button type="button" id="carouselPrev" class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/15 text-xl text-slate-300 transition hover:border-amber-400/40 hover:text-amber-300" aria-label="Signo anterior">‹</button>
+                <div id="carouselDots" class="carousel-dots" role="tablist" aria-label="Meses y signos"></div>
+                <button type="button" id="carouselNext" class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/15 text-xl text-slate-300 transition hover:border-amber-400/40 hover:text-amber-300" aria-label="Signo siguiente">›</button>
+              </div>
+            </div>
+            <div id="seasonTraits" class="mt-6 flex flex-wrap gap-2"></div>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <button id="seasonDetailBtn" class="rounded-full bg-amber-400 px-6 py-3 text-sm font-bold text-slate-950 shadow-glow transition hover:-translate-y-0.5 hover:bg-amber-300">Conocer más sobre Virgo</button>
+              <a href="#cielo" class="rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/10">Ver mapa planetario ↓</a>
+              <button id="heroResetSeason" type="button" class="hidden rounded-full border border-amber-400/40 bg-amber-400/10 px-6 py-3 text-sm font-semibold text-amber-300 transition hover:bg-amber-400/20">Volver a la temporada</button>
+            </div>
+          </div>
+          <div class="hero-orbit-stage mx-auto hidden lg:block">
+            <div class="hero-ring hero-ring-outer" aria-hidden="true"></div>
+            <div class="hero-ring hero-ring-mid" aria-hidden="true"></div>
+            <div class="hero-core">
+              <button id="heroSignVisual" class="hero-sign-hit group focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-4 focus-visible:ring-offset-slate-950" aria-label="Explorar el signo de la temporada">
+                <span id="heroGlyph" class="hero-sign-glyph text-amber-300 drop-shadow-[0_0_25px_rgba(245,158,11,.35)]">✦</span>
+                <span id="heroVisualLabel" class="hero-sign-label text-[11px] font-semibold uppercase tracking-[.2em] text-parchment">Temporada actual</span>
+                <span class="hero-sign-hint text-[10px] text-slate-400">Explorar signo</span>
+              </button>
+            </div>
+            <div class="hero-orbiter outer" aria-hidden="true"><span class="orbit-star at-top text-2xl text-amber-300">✦</span></div>
+            <div class="hero-orbiter middle" aria-hidden="true"><span class="orbit-star at-left text-xl text-sky-300">✦</span></div>
+            <div class="hero-orbiter inner" aria-hidden="true"><span class="orbit-star at-diagonal text-xl text-violet-300">✧</span></div>
+          </div>
         </div>
       </div>
     </section>
@@ -136,37 +328,37 @@
         <div class="mb-10 max-w-3xl">
           <p class="mb-3 text-xs font-semibold uppercase tracking-[.24em] text-amber-400">El marco de Eclipta</p>
           <h2 class="font-display text-4xl text-parchment sm:text-5xl">Cómo leemos el cielo</h2>
-          <p class="mt-4 leading-relaxed text-slate-400">Antes de los signos y los planetas, cuatro acuerdos simples. Así el mapa no se lee como magia, ni como un pronóstico científico: se lee como un lenguaje simbólico, visto desde la Tierra.</p>
+          <p class="mt-4 leading-relaxed text-slate-400">Cuatro acuerdos para leer esta página. No es magia ni un pronóstico científico: es un lenguaje, visto desde la Tierra.</p>
         </div>
         <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <article class="glass rounded-3xl border border-white/10 p-6">
             <p class="text-xs font-semibold uppercase tracking-[.18em] text-sky-300">1 · Desde acá</p>
-            <h3 class="mt-3 font-display text-2xl text-parchment">Geocéntrico</h3>
-            <p class="mt-3 text-sm leading-relaxed text-slate-400">El mapa se dibuja como se ve desde la Tierra. No es un error de astronomía: es el punto de vista de quien vive el momento. El Sol “entra” en un signo porque, desde acá, recorre ese tramo del cielo.</p>
+            <h3 class="mt-3 font-display text-2xl text-parchment">Desde la Tierra</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-400">El mapa es el cielo como se ve de pie acá, no desde el Sol. Por eso decimos que el Sol “entra” en un signo: desde la Tierra, recorre esa parte del año.</p>
           </article>
           <article class="glass rounded-3xl border border-white/10 p-6">
             <p class="text-xs font-semibold uppercase tracking-[.18em] text-amber-300">2 · Las estaciones</p>
-            <h3 class="mt-3 font-display text-2xl text-parchment">Zodíaco tropical</h3>
-            <p class="mt-3 text-sm leading-relaxed text-slate-400">Los signos siguen el año solar —equinoccios y solsticios—, no las constelaciones que ves de noche. Aries marca el arranque de un ciclo; no “la foto” de la constelación de fondo, que se desplazó con los siglos.</p>
+            <h3 class="mt-3 font-display text-2xl text-parchment">El año del Sol</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-400">Los signos siguen el año solar —cuándo empiezan las estaciones—, no las constelaciones que ves de noche. Esas se fueron corriendo con los siglos. Aries es el arranque del ciclo, no una foto del cielo.</p>
           </article>
           <article class="glass rounded-3xl border border-white/10 p-6">
             <p class="text-xs font-semibold uppercase tracking-[.18em] text-orange-300">3 · Cuatro estilos</p>
-            <h3 class="mt-3 font-display text-2xl text-parchment">Elementos y ritmos</h3>
-            <p class="mt-3 text-sm leading-relaxed text-slate-400">Fuego inicia, Tierra sostiene, Aire relaciona, Agua siente. Cada signo combina ese elemento con un ritmo: <span class="text-slate-300">cardinal</span> (empieza), <span class="text-slate-300">fijo</span> (mantiene) o <span class="text-slate-300">mutable</span> (adapta).</p>
+            <h3 class="mt-3 font-display text-2xl text-parchment">Elemento y ritmo</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-400">Fuego empieza, Tierra sostiene, Aire relaciona, Agua siente. Cada signo suma un ritmo: <span class="text-slate-300">cardinal</span> arranca, <span class="text-slate-300">fijo</span> mantiene, <span class="text-slate-300">mutable</span> adapta.</p>
           </article>
           <article class="glass rounded-3xl border border-white/10 p-6">
             <p class="text-xs font-semibold uppercase tracking-[.18em] text-violet-300">4 · Doce lugares</p>
-            <h3 class="mt-3 font-display text-2xl text-parchment">Dos sistemas de casas</h3>
-            <p class="mt-3 text-sm leading-relaxed text-slate-400">En la carta natal moderna usamos <span class="text-slate-300">Placidus</span>: sectores medidos desde el horizonte y el mediodía local, de tamaños distintos. En la lectura helenística, cada signo entero es una casa. Si ves ambos, no es un error editorial: son dos modos de partir el mismo cielo, y lo vamos a marcar.</p>
+            <h3 class="mt-3 font-display text-2xl text-parchment">Las casas</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-400">Las casas son doce lugares de la vida: casa, trabajo, vínculos. Hay más de una forma de dibujarlas. Si más adelante ves dos modos en esta página, no es un error: lo vamos a marcar.</p>
           </article>
         </div>
         <div class="mt-6 rounded-2xl border border-amber-400/20 bg-amber-400/[.06] px-5 py-4 text-sm leading-relaxed text-slate-400">
-          <p><strong class="font-medium text-amber-300">Nota de lectura.</strong> Esta página muestra el cielo cotidiano y los signos de temporada en clave tropical. Todavía no calcula una carta natal completa. Cuando haya horaria o técnicas helenísticas, el cambio a casas enteras va a estar anunciado en esa sección.</p>
+          <p><strong class="font-medium text-amber-300">Nota.</strong> Esta página muestra el cielo de hoy y los signos del año. Todavía no arma una carta natal. Si más adelante usamos otro recorte de casas, va a estar dicho en esa sección.</p>
         </div>
       </div>
     </section>
 
-    <section id="cielo" class="border-y border-white/10 bg-slate-950/40 px-5 py-20 lg:px-8">
+    <section id="cielo" class="border-y border-white/10 bg-slate-950/10 px-5 py-20 lg:px-8">
       <div class="mx-auto max-w-7xl">
         <div class="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div><p class="mb-3 text-xs font-semibold uppercase tracking-[.24em] text-amber-400">Efemérides del momento</p><h2 class="font-display text-4xl text-parchment sm:text-5xl">Tu cielo, ahora</h2></div>
@@ -179,7 +371,7 @@
           <div class="bg-slate-950/80 p-4"><p class="text-xs font-semibold text-emerald-300">Movimiento</p><p class="mt-1 text-xs leading-relaxed text-slate-400">Directo: el planeta avanza en el mapa. Retrógrado: parece volver atrás; se lee como revisión, no como falla.</p></div>
         </div>
         <div id="planetGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
-        <div class="glass mt-7 overflow-visible rounded-3xl border border-white/10 p-5 sm:p-8">
+        <div class="glass glass-open mt-7 overflow-visible rounded-3xl border border-white/15 bg-transparent p-5 sm:p-8">
           <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div><p class="text-xs font-semibold uppercase tracking-[.2em] text-violet-300">Mapa zodiacal</p><h3 class="mt-2 font-display text-3xl text-parchment">Posiciones sobre el cielo</h3></div>
             <p class="max-w-sm text-sm text-slate-400">Pasá el cursor o enfocá cada cuerpo para conocer su signo, grado y movimiento.</p>
@@ -188,6 +380,72 @@
           <div id="planetLegend" class="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-slate-400"></div>
         </div>
         <p class="mt-5 text-xs leading-relaxed text-slate-500">Mapa geocéntrico y tropical, orientativo: las posiciones se estiman con ciclos orbitales medios. El estado directo o retrógrado es visual y no sustituye una efeméride profesional. Los siete cuerpos son los de la astrología tradicional: Sol, Luna y los cinco planetas visibles a simple vista.</p>
+      </div>
+    </section>
+
+    <section id="momentos" class="px-5 py-20 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-10 max-w-3xl">
+          <p class="mb-3 text-xs font-semibold uppercase tracking-[.24em] text-violet-300">Brújula lunar</p>
+          <h2 class="font-display text-4xl text-parchment sm:text-5xl">El ritmo de la Luna</h2>
+          <p class="mt-4 leading-relaxed text-slate-400">Cada mes la Luna cambia de forma durante unos 29 días, en <strong class="font-medium text-slate-300">ocho fases</strong> de tres o cuatro días. No es una orden ni un “mejor momento” mágico. Es un ritmo: empezar, hacer visible, recoger o soltar. Sirve para ver qué encaja ahora y qué conviene no forzar.</p>
+        </div>
+        <div class="grid gap-5 lg:grid-cols-2">
+          <article class="glass rounded-3xl border border-amber-400/25 p-7 shadow-glow sm:p-8">
+            <div class="flex items-start justify-between gap-4">
+              <div id="moonIcon" class="text-6xl leading-none"></div>
+              <span id="moonBeat" class="rounded-full border border-amber-400/25 bg-amber-400/10 px-3 py-1 text-xs font-semibold text-amber-300"></span>
+            </div>
+            <p class="mt-6 text-xs uppercase tracking-[.2em] text-amber-300">Fase actual</p>
+            <h3 id="moonPhase" class="mt-2 font-display text-3xl text-parchment"></h3>
+            <p id="moonIllumination" class="mt-2 text-sm text-slate-400"></p>
+            <p id="moonAdvice" class="mt-5 leading-relaxed text-slate-300"></p>
+            <p id="moonForSign" class="mt-4 text-sm leading-relaxed text-slate-400"></p>
+          </article>
+          <div id="adviceCards" class="contents"></div>
+        </div>
+        <p class="mt-6 text-xs leading-relaxed text-slate-500">Ocho fases del ciclo lunar, según Dane Rudhyar y Brian Clark. Es más fácil seguir el ritmo que ir contra él. Es una guía aproximada, no una carta natal.</p>
+      </div>
+    </section>
+
+    <section id="horoscopo" class="border-y border-white/10 bg-indigo-950/25 px-5 py-20 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-10 lg:grid-cols-[.75fr_1.25fr]">
+          <div>
+            <p class="mb-3 text-xs font-semibold uppercase tracking-[.24em] text-amber-400">Una guía, no un destino</p>
+            <h2 class="font-display text-4xl text-parchment sm:text-5xl">Horóscopo</h2>
+            <p class="mt-4 max-w-md text-slate-400">Elegí tu signo solar. La lectura cruza ese estilo con el Sol de ahora y, en el diario, con la Luna. No predice hechos: muestra un tono para participar.</p>
+          </div>
+          <div class="glass rounded-3xl border border-white/10 p-6 sm:p-8">
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <label class="text-sm text-slate-300">Tu signo <select id="horoscopeSign" class="ml-2 rounded-xl border border-white/10 bg-slate-900 px-3 py-2 text-white outline-none focus:border-amber-400"></select></label>
+              <div class="flex rounded-full bg-slate-950/60 p-1" role="group" aria-label="Período del horóscopo"><button data-period="daily" class="period-btn rounded-full px-4 py-2 text-sm font-semibold transition">Diario</button><button data-period="monthly" class="period-btn rounded-full px-4 py-2 text-sm font-semibold transition">Temporada</button></div>
+            </div>
+            <div class="my-7 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
+            <div class="flex items-start gap-5">
+              <span id="horoscopeGlyph" class="text-5xl text-amber-300"></span>
+              <div class="min-w-0 flex-1">
+                <h3 id="horoscopeTitle" class="font-display text-2xl text-parchment"></h3>
+                <div id="horoscopeMeta" class="mt-3 flex flex-wrap gap-2"></div>
+                <div id="horoscopeText" class="mt-4 space-y-3 text-sm leading-relaxed text-slate-300 sm:text-base"></div>
+              </div>
+            </div>
+            <p id="horoscopeNote" class="mt-6 text-xs leading-relaxed text-slate-500"></p>
+            <div class="mt-5 flex flex-wrap items-center gap-3">
+              <button type="button" id="shareHoroscopeBtn" class="inline-flex items-center gap-2 rounded-full border border-amber-400/45 bg-amber-400/10 px-5 py-2.5 text-sm font-semibold text-amber-300 transition hover:border-amber-400/70 hover:bg-amber-400/20">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <path d="M8.59 13.51 15.42 17.49"></path>
+                  <path d="M15.41 6.51 8.59 10.49"></path>
+                </svg>
+                <span id="shareHoroscopeLabel">Compartir</span>
+              </button>
+              <span id="shareHoroscopeStatus" class="text-xs text-slate-500" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -239,34 +497,6 @@
       </div>
     </section>
 
-    <section id="momentos" class="px-5 py-20 lg:px-8">
-      <div class="mx-auto max-w-7xl">
-        <div class="mb-10 max-w-3xl"><p class="mb-3 text-xs font-semibold uppercase tracking-[.24em] text-violet-300">El mes como capítulo</p><h2 class="font-display text-4xl text-parchment sm:text-5xl">El ritmo de la Luna</h2><p class="mt-4 text-slate-400">La lunación no manda sobre tus decisiones: marca una <strong class="font-medium text-slate-300">calidad de tiempo</strong>. Crecer, mostrar, recoger o descansar son distintos capítulos del mismo ciclo. El cielo propone un tono; la elección sigue siendo tuya.</p></div>
-        <div class="grid gap-5 lg:grid-cols-[1.15fr_1fr_1fr_1fr]">
-          <article class="glass rounded-3xl border border-amber-400/25 p-7 shadow-glow">
-            <div id="moonIcon" class="mb-6 text-6xl"></div><p class="text-xs uppercase tracking-[.2em] text-amber-300">Fase actual</p><h3 id="moonPhase" class="mt-2 font-display text-3xl text-parchment"></h3><p id="moonIllumination" class="mt-2 text-sm text-slate-400"></p><p id="moonAdvice" class="mt-5 leading-relaxed text-slate-300"></p>
-          </article>
-          <div id="adviceCards" class="contents"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="horoscopo" class="border-y border-white/10 bg-indigo-950/25 px-5 py-20 lg:px-8">
-      <div class="mx-auto max-w-7xl">
-        <div class="grid gap-10 lg:grid-cols-[.75fr_1.25fr]">
-          <div><p class="mb-3 text-xs font-semibold uppercase tracking-[.24em] text-amber-400">Una guía, no un destino</p><h2 class="font-display text-4xl text-parchment sm:text-5xl">Horóscopo</h2><p class="mt-4 max-w-md text-slate-400">Elegí tu signo solar —el tramo tropical donde estaba el Sol al nacer— y el período. No predice hechos: ofrece un tono para participar en el tiempo que estás atravesando.</p></div>
-          <div class="glass rounded-3xl border border-white/10 p-6 sm:p-8">
-            <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <label class="text-sm text-slate-300">Tu signo <select id="horoscopeSign" class="ml-2 rounded-xl border border-white/10 bg-slate-900 px-3 py-2 text-white outline-none focus:border-amber-400"></select></label>
-              <div class="flex rounded-full bg-slate-950/60 p-1" role="group" aria-label="Período del horóscopo"><button data-period="daily" class="period-btn rounded-full px-4 py-2 text-sm font-semibold transition">Diario</button><button data-period="monthly" class="period-btn rounded-full px-4 py-2 text-sm font-semibold transition">Mensual</button></div>
-            </div>
-            <div class="my-7 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
-            <div class="flex items-start gap-5"><span id="horoscopeGlyph" class="text-5xl text-amber-300"></span><div><h3 id="horoscopeTitle" class="font-display text-2xl text-parchment"></h3><p id="horoscopeText" class="mt-3 leading-relaxed text-slate-300"></p></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section id="signos" class="px-5 py-20 lg:px-8">
       <div class="mx-auto max-w-7xl">
         <div class="mb-12 text-center"><p class="mb-3 text-xs font-semibold uppercase tracking-[.24em] text-violet-300">El círculo tropical</p><h2 class="font-display text-4xl text-parchment sm:text-5xl">Doce modos de empezar un ciclo</h2><p class="mx-auto mt-4 max-w-2xl text-slate-400">Cada signo une un elemento con un ritmo. El Sol recorre uno por mes, más o menos: es el “signo de la temporada”, no toda tu carta. Tocá una carta para verlo en detalle.</p></div>
@@ -299,7 +529,7 @@
       { id:'gemini', name:'Géminis', glyph:'♊', symbol:'Los Gemelos', dates:'21 de mayo al 20 de junio', start:[5,21], end:[6,20], element:'Aire', quality:'Mutable', ruler:'Mercurio', description:'Aire mutable: el signo que traduce. Géminis no “es” dos caras; es la capacidad de pasar de una idea a otra, de una conversación a la siguiente, y de encontrar la pregunta que desarma una certeza. Su don es el intercambio; su límite, no aterrizar.', strengths:['Conecta mundos distintos','Hace preguntas útiles','Se adapta sin drama'], weaknesses:['Se dispersa','Abandona antes de profundizar','Habla para no sentir'], phrase:'Una nueva pregunta puede cambiar todo el mapa.' },
       { id:'cancer', name:'Cáncer', glyph:'♋', symbol:'El Cangrejo', dates:'21 de junio al 22 de julio', start:[6,21], end:[7,22], element:'Agua', quality:'Cardinal', ruler:'Luna', description:'Agua cardinal: iniciar desde el cuidado. Cáncer arranca un ciclo por la vía del refugio, la memoria y el cuerpo. Percibe el clima emocional de un lugar antes de que se nombre. No es “ser sensible”: es saber qué necesita protección para poder crecer.', strengths:['Crea pertenencia','Lee el clima emocional','Nutre con hechos'], weaknesses:['Se retira si se siente expuesto','Confunde cuidado con control','Guarda lo que ya no cabe'], phrase:'Tu sensibilidad no es un peso: es una brújula.' },
       { id:'leo', name:'Leo', glyph:'♌', symbol:'El León', dates:'23 de julio al 22 de agosto', start:[7,23], end:[8,22], element:'Fuego', quality:'Fijo', ruler:'Sol', description:'Fuego fijo: sostener el brillo. Leo no pide aplauso por vanidad vacía; pide que lo vivo tenga un centro visible. Es la calidez de ocuparse un lugar sin disculparse, y el riesgo de convertir esa presencia en escenario.', strengths:['Da calor y forma','Anima lo que está tímido','Se juega por lo que ama'], weaknesses:['Se ofende si no lo miran','Dramatiza para no pedir','Convierte el centro en escenario'], phrase:'Brillar también es dar permiso a otros para encenderse.' },
-      { id:'virgo', name:'Virgo', glyph:'♍', symbol:'La Doncella', dates:'23 de agosto al 22 de septiembre', start:[8,23], end:[9,22], element:'Tierra', quality:'Mutable', ruler:'Mercurio', description:'Tierra mutable: mejorar lo que ya existe. Virgo no es perfeccionismo de catálogo; es la inteligencia que separa lo útil de lo ruidoso. Ordena, depura y pone el talento al servicio de algo que funcione en la vida real.', strengths:['Ve el detalle que cambia el conjunto','Sirve sin teatro','Corrige con precisión'], weaknesses:['Se vuelve crítico con lo vivo','Pospone por no estar “listo”','Confunde utilidad con valor'], phrase:'El pequeño ajuste de hoy puede transformar todo el sistema.' },
+      { id:'virgo', name:'Virgo', glyph:'♍', symbol:'La Doncella', dates:'23 de agosto al 22 de septiembre', start:[8,23], end:[9,22], element:'Tierra', quality:'Mutable', ruler:'Mercurio', description:'Tierra mutable: mejorar lo que ya existe. Virgo no es perfeccionismo de catálogo; es la inteligencia que separa lo útil de lo ruidoso. Ordena, depura y pone el talento al servicio de algo que funcione en la vida real.', strengths:['Ve el detalle que hace falta','Ayuda sin alarde','Corrige lo concreto'], weaknesses:['Se vuelve crítico con lo vivo','Pospone por no estar “listo”','Confunde utilidad con valor'], phrase:'Mejorá lo que ya está; no hace falta otro comienzo.' },
       { id:'libra', name:'Libra', glyph:'♎', symbol:'La Balanza', dates:'23 de septiembre al 22 de octubre', start:[9,23], end:[10,22], element:'Aire', quality:'Cardinal', ruler:'Venus', description:'Aire cardinal: empezar por el otro. Libra inicia el semestre opuesto a Aries: el yo se prueba en el vínculo. Busca proporción, no paz a cualquier precio. Su arte es el acuerdo; su trampa, no elegir para no romper la armonía.', strengths:['Crea puentes','Ve los dos lados','Cuida la forma del encuentro'], weaknesses:['Dilata la decisión','Cede para no incomodar','Confunde justicia con agrado'], phrase:'El equilibrio no se encuentra: se crea con cada elección.' },
       { id:'scorpio', name:'Escorpio', glyph:'♏', symbol:'El Escorpión', dates:'23 de octubre al 21 de noviembre', start:[10,23], end:[11,21], element:'Agua', quality:'Fijo', ruler:'Marte', description:'Agua fija: no soltar hasta tocar el fondo. Escorpio sostiene lo emocional cuando otros ya cambiaron de tema. En la tradición, su regente es Marte: el deseo de atravesar. Plutón se suma en lecturas modernas como símbolo de lo que muere y vuelve. La transformación empieza cuando se nombra lo que estaba tapado.', strengths:['Va al hueso','Es leal en lo íntimo','Soporta la verdad incómoda'], weaknesses:['Controla para no herirse','Guarda rencor como memoria','Confunde intensidad con cercanía'], phrase:'Nombrar lo verdadero es el primer acto de transformación.' },
       { id:'sagittarius', name:'Sagitario', glyph:'♐', symbol:'El Arquero', dates:'22 de noviembre al 21 de diciembre', start:[11,22], end:[12,21], element:'Fuego', quality:'Mutable', ruler:'Júpiter', description:'Fuego mutable: el sentido se busca en movimiento. Sagitario no se contenta con el dato; quiere el porqué y el más allá. Expande por viaje, estudio o fe. Su don es la confianza; su sombra, prometer un horizonte que todavía no caminó.', strengths:['Abre perspectiva','Dice lo que ve','Contagia ganas de aprender'], weaknesses:['Pasa por encima del detalle','Dogmatiza su verdad','Huye cuando el mundo se achica'], phrase:'Tu horizonte crece cada vez que elegís aprender.' },
@@ -329,13 +559,13 @@
       aquarius:'innovar y pensar en lo colectivo', pisces:'imaginar, empatizar y confiar en la intuición'
     };
     const planetInfo = [
-      { name:'Sol', icon:'☉', meaning:'El centro consciente: cómo te mostrás y qué te da vitalidad.', period:365.256, base:280.46, color:'text-amber-300', hex:'#fbbf24', radius:24 },
-      { name:'Luna', icon:'☽', meaning:'Lo que necesitás para sentirte a salvo: humor, memoria, cuerpo.', period:27.322, base:218.32, color:'text-slate-200', hex:'#e2e8f0', radius:29 },
-      { name:'Mercurio', icon:'☿', meaning:'Cómo pensás, hablás e intercambiás información.', period:87.969, base:252.25, color:'text-sky-300', hex:'#7dd3fc', radius:34, retro:116 },
-      { name:'Venus', icon:'♀', meaning:'Qué valorás, cómo te vinculás y qué te resulta bello o digno.', period:224.701, base:181.98, color:'text-pink-300', hex:'#f9a8d4', radius:38, retro:584 },
-      { name:'Marte', icon:'♂', meaning:'Cómo actuás, deseás y marcás un límite.', period:686.98, base:355.43, color:'text-red-300', hex:'#f87171', radius:42, retro:780 },
-      { name:'Júpiter', icon:'♃', meaning:'Dónde buscás sentido, crecimiento y una confianza más amplia.', period:4332.589, base:34.35, color:'text-amber-200', hex:'#fcd34d', radius:45, retro:399 },
-      { name:'Saturno', icon:'♄', meaning:'Dónde el tiempo pide forma, límite y responsabilidad.', period:10759.22, base:49.94, color:'text-stone-300', hex:'#d6d3d1', radius:46, retro:378 }
+      { name:'Sol', icon:'☉', meaning:'El centro consciente: cómo te mostrás y qué te da vitalidad.', period:365.256, base:280.46, color:'text-amber-300', hex:'#fbbf24', radius:18 },
+      { name:'Luna', icon:'☽', meaning:'Lo que necesitás para sentirte a salvo: humor, memoria, cuerpo.', period:27.322, base:218.32, color:'text-slate-200', hex:'#e2e8f0', radius:25 },
+      { name:'Mercurio', icon:'☿', meaning:'Cómo pensás, hablás e intercambiás información.', period:87.969, base:252.25, color:'text-sky-300', hex:'#7dd3fc', radius:31, retro:116 },
+      { name:'Venus', icon:'♀', meaning:'Qué valorás, cómo te vinculás y qué te resulta bello o digno.', period:224.701, base:181.98, color:'text-pink-300', hex:'#f9a8d4', radius:36, retro:584 },
+      { name:'Marte', icon:'♂', meaning:'Cómo actuás, deseás y marcás un límite.', period:686.98, base:355.43, color:'text-red-300', hex:'#f87171', radius:40, retro:780 },
+      { name:'Júpiter', icon:'♃', meaning:'Dónde buscás sentido, crecimiento y una confianza más amplia.', period:4332.589, base:34.35, color:'text-amber-200', hex:'#fcd34d', radius:43, retro:399 },
+      { name:'Saturno', icon:'♄', meaning:'Dónde el tiempo pide forma, límite y responsabilidad.', period:10759.22, base:49.94, color:'text-stone-300', hex:'#d6d3d1', radius:44, retro:378 }
     ];
     // Fechas globales de referencia; la mejor fecha local puede variar algunos días.
     const alignmentEvents = [
@@ -346,9 +576,16 @@
       { date:'2027-12-25', type:'Grande · 6 planetas', name:'Mercurio, Venus, Marte, Saturno, Urano y Neptuno', planets:[['☿','Mercurio'],['♀','Venus'],['♂','Marte'],['♄','Saturno'],['♅','Urano'],['♆','Neptuno']], viewing:'En el cielo de la tarde. Cuatro cuerpos serán accesibles a simple vista bajo buenas condiciones; Urano y Neptuno necesitarán ayuda óptica.' }
     ];
     const dayMs = 86400000;
+    const monthShort = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
     let activePeriod = 'daily';
     let lastFocusedElement = null;
     let activeAlignmentDate = '';
+    let selectedSignId = '';
+    let carouselIndex = 0;
+    let carouselTimer = null;
+    let carouselPaused = false;
+    const carouselMs = 10000;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function getCurrentSign(date = new Date()) {
       const md = (date.getMonth() + 1) * 100 + date.getDate();
@@ -358,24 +595,156 @@
       });
     }
 
-    function renderSeason() {
-      const sign = getCurrentSign();
-      document.querySelector('#seasonName').textContent = sign.name;
-      document.querySelector('#seasonGlyph').textContent = sign.glyph;
-      document.querySelector('#heroGlyph').textContent = sign.glyph;
-      document.querySelector('#heroVisualLabel').textContent = `${sign.name} · ahora`;
-      document.querySelector('#heroSignVisual').setAttribute('aria-label', `Explorar ${sign.name}, signo de la temporada`);
+    function getSelectedSign() {
+      return zodiacSigns.find(s => s.id === selectedSignId) || getCurrentSign();
+    }
+
+    function carouselSign() {
+      return zodiacSigns[carouselIndex] || getCurrentSign();
+    }
+
+    function skyNowSummary() {
+      const season = getCurrentSign();
+      const moon = getMoonPhase();
+      const moonSign = calculatePlanetPositions().find(p => p.name === 'Luna').sign;
+      return `Hoy: Sol en ${season.name}, ${moon.name.toLowerCase()} en ${moonSign.name}.`;
+    }
+
+    function dailyLinesFor(sign) {
+      const season = getCurrentSign();
+      const moon = getMoonPhase();
+      const positions = calculatePlanetPositions();
+      const moonSign = positions.find(p => p.name === 'Luna').sign;
+      return [sunMeetsSign(sign, season), moonMeetsSign(sign, moon, moonSign), planetInSign(sign, positions)].filter(Boolean);
+    }
+
+    function setSelectedSign(id, { syncCarousel = true } = {}) {
+      const valid = zodiacSigns.some(s => s.id === id);
+      selectedSignId = valid ? id : getCurrentSign().id;
+      if (syncCarousel) {
+        const index = zodiacSigns.findIndex(s => s.id === selectedSignId);
+        if (index >= 0) carouselIndex = index;
+        pauseCarousel();
+      }
+      renderHero();
+      renderCarousel();
+      const select = document.querySelector('#horoscopeSign');
+      if (select) select.value = selectedSignId;
+      renderHoroscope();
+      renderPlanets();
+      renderMoonForSign();
+      highlightZodiacGrid();
+    }
+
+    function restartCarouselProgress() {
+      const bar = document.querySelector('#carouselProgress');
+      if (!bar) return;
+      bar.classList.remove('carousel-progress');
+      void bar.offsetWidth;
+      bar.classList.add('carousel-progress');
+      bar.classList.toggle('is-paused', carouselPaused);
+    }
+
+    function renderCarouselDots() {
+      const root = document.querySelector('#carouselDots');
+      if (!root) return;
+      const season = getCurrentSign();
+      const current = carouselSign();
+      root.innerHTML = zodiacSigns.map((sign, index) => {
+        const isSeason = sign.id === season.id;
+        const isActive = sign.id === current.id;
+        const month = monthShort[sign.start[0] - 1];
+        const label = isSeason ? `${sign.name}, temporada actual, ${month}` : `${sign.name}, ${month}`;
+        const classes = `carousel-dot${isActive ? ' is-active' : ''}${isSeason ? ' is-season' : ''}`;
+        return `<button type="button" class="${classes}" role="tab" aria-selected="${isActive ? 'true' : 'false'}" aria-label="${label}" title="${label}" data-carousel-index="${index}"><span class="glyph">${sign.glyph}</span><span class="month">${month}</span></button>`;
+      }).join('');
+      root.querySelectorAll('[data-carousel-index]').forEach(btn => {
+        btn.addEventListener('click', () => goToCarousel(Number(btn.dataset.carouselIndex), { user: true }));
+      });
+    }
+
+    function renderCarousel() {
+      const sign = carouselSign();
+      const season = getCurrentSign();
+      const isSeason = sign.id === season.id;
+      const card = document.querySelector('#carouselCard');
+      const note = document.querySelector('#heroSeasonNote');
+      const nameEl = document.querySelector('#seasonName');
+      card.classList.toggle('is-season', isSeason);
+      document.querySelector('.hero-core').classList.toggle('is-season', isSeason);
+      document.querySelector('#heroTitlePrefix').textContent = isSeason ? 'Temporada de ' : '';
+      nameEl.textContent = sign.name;
+      nameEl.className = isSeason ? 'text-amber-400' : 'text-parchment';
+      document.querySelector('#seasonGlyph').textContent = `${sign.glyph}\uFE0E`;
+      document.querySelector('#heroGlyph').textContent = `${sign.glyph}\uFE0E`;
+      document.querySelector('#heroVisualLabel').textContent = isSeason ? `${sign.name} · ahora` : sign.name;
+      document.querySelector('#heroSignVisual').setAttribute('aria-label', `Explorar ${sign.name}`);
       document.querySelector('#heroSignVisual').onclick = () => openModal(sign);
       document.querySelector('#seasonDates').textContent = `${sign.dates} · ${sign.element} ${sign.quality.toLowerCase()}`;
+      document.querySelector('#seasonDates').className = `text-sm font-medium uppercase tracking-[.18em] ${isSeason ? 'text-amber-300' : 'text-violet-300'}`;
+      note.classList.toggle('hidden', isSeason);
+      note.textContent = isSeason ? '' : `La temporada sigue siendo ${season.name}. Este es el horóscopo de ${sign.name} con el cielo de hoy.`;
       document.querySelector('#seasonPhrase').textContent = `“${sign.phrase}”`;
+      document.querySelector('#carouselText').innerHTML = dailyLinesFor(sign).slice(0, 2).map(p => `<p>${p}</p>`).join('');
       document.querySelector('#seasonTraits').innerHTML = sign.strengths.map(t => `<span class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-300">✦ ${t}</span>`).join('');
+      document.querySelector('#seasonDetailBtn').textContent = `Conocer más sobre ${sign.name}`;
       document.querySelector('#seasonDetailBtn').onclick = () => openModal(sign);
+      document.querySelector('#heroResetSeason').classList.toggle('hidden', isSeason);
+      renderCarouselDots();
+      restartCarouselProgress();
     }
+
+    function goToCarousel(index, { user = false } = {}) {
+      carouselIndex = (index + zodiacSigns.length) % zodiacSigns.length;
+      if (user) {
+        pauseCarousel();
+        setSelectedSign(zodiacSigns[carouselIndex].id, { syncCarousel: false });
+        return;
+      }
+      renderCarousel();
+    }
+
+    function startCarousel() {
+      stopCarousel();
+      if (reduceMotion) return;
+      carouselPaused = false;
+      restartCarouselProgress();
+      carouselTimer = setInterval(() => goToCarousel(carouselIndex + 1), carouselMs);
+    }
+
+    function stopCarousel() {
+      if (carouselTimer) { clearInterval(carouselTimer); carouselTimer = null; }
+    }
+
+    function pauseCarousel() {
+      carouselPaused = true;
+      stopCarousel();
+      document.querySelector('#carouselProgress')?.classList.add('is-paused');
+    }
+
+    function renderHero() {
+      const season = getCurrentSign();
+      document.querySelector('#heroBadgeText').textContent = `Temporada de ${season.name}`;
+      document.querySelector('#skyNowLine').textContent = skyNowSummary();
+      const resetBtn = document.querySelector('#heroResetSeason');
+      resetBtn.onclick = () => {
+        const index = zodiacSigns.findIndex(s => s.id === season.id);
+        goToCarousel(index, { user: true });
+      };
+    }
+
+    function renderSeason() { renderHero(); renderCarousel(); }
 
     function updateClock() {
       const now = new Date();
       document.querySelector('#liveDate').textContent = new Intl.DateTimeFormat('es-AR', { weekday:'long', day:'numeric', month:'long', year:'numeric' }).format(now);
-      document.querySelector('#liveTime').textContent = new Intl.DateTimeFormat('es-AR', { hour:'2-digit', minute:'2-digit', second:'2-digit', timeZoneName:'short' }).format(now);
+      const parts = new Intl.DateTimeFormat('es-AR', {
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true, timeZoneName: 'short'
+      }).formatToParts(now);
+      const pick = type => parts.find(part => part.type === type)?.value || '';
+      const period = (pick('dayPeriod') || '').replace(/[\s.]/g, '').toUpperCase();
+      document.querySelector('#liveTime').innerHTML =
+        `${pick('hour')}:${pick('minute')}:${pick('second')}<span class="ml-2 text-[1.05rem] font-semibold tracking-[.22em] text-amber-200">${period}</span><span class="ml-2 font-sans text-sm font-medium tracking-[.18em] text-slate-400">${pick('timeZoneName')}</span>`;
     }
 
     function alignmentDateFromString(value) {
@@ -451,18 +820,23 @@
 
     function renderPlanets() {
       const positions = calculatePlanetPositions();
+      const viewed = getSelectedSign();
       document.querySelector('#planetGrid').innerHTML = positions.map(p => {
-        return `<article class="glass flex h-full flex-col rounded-2xl border border-white/10 p-5 transition hover:-translate-y-1 hover:border-amber-400/25"><div class="flex items-center justify-between"><span class="${p.color} text-3xl">${p.icon}</span><span class="h-2 w-2 rounded-full ${p.retrograde ? 'bg-rose-400' : 'bg-emerald-400'}"></span></div><h3 class="mt-5 font-semibold text-white">${p.name}</h3><p class="mt-1 text-lg text-slate-300">${p.sign.name} <span class="text-amber-300">${p.sign.glyph}</span></p><p class="mt-1 font-mono text-xs text-slate-500">${p.degree.toFixed(1)}° en el signo</p><p class="mt-3 text-xs uppercase tracking-widest ${p.retrograde ? 'text-rose-300' : 'text-emerald-300'}">${p.retrograde ? 'Retrógrado ℞' : 'Directo'}</p><div class="mt-5 border-t border-white/10 pt-4"><p class="text-[10px] font-semibold uppercase tracking-widest text-violet-300">Qué representa</p><p class="mt-1 text-xs leading-relaxed text-slate-300">${p.meaning}</p><p class="mt-4 text-[10px] font-semibold uppercase tracking-widest text-amber-300">Lectura del momento</p><p class="mt-1 text-xs leading-relaxed text-slate-400">${getPlanetReading(p)}</p></div></article>`;
+        const inViewed = p.sign.id === viewed.id;
+        return `<article class="glass flex h-full flex-col rounded-2xl border p-5 transition hover:-translate-y-1 ${inViewed ? 'border-amber-400/40 hover:border-amber-400/50' : 'border-white/10 hover:border-amber-400/25'}"><div class="flex items-center justify-between"><span class="${p.color} text-3xl">${p.icon}</span><span class="h-2 w-2 rounded-full ${p.retrograde ? 'bg-rose-400' : 'bg-emerald-400'}"></span></div><h3 class="mt-5 font-semibold text-white">${p.name}</h3><p class="mt-1 text-lg text-slate-300">${p.sign.name} <span class="text-amber-300">${p.sign.glyph}</span></p><p class="mt-1 font-mono text-xs text-slate-500">${p.degree.toFixed(1)}° en el signo</p>${inViewed ? `<p class="mt-2 text-[11px] font-semibold uppercase tracking-widest text-amber-300">Pasa por ${viewed.name}</p>` : ''}<p class="mt-3 text-xs uppercase tracking-widest ${p.retrograde ? 'text-rose-300' : 'text-emerald-300'}">${p.retrograde ? 'Retrógrado ℞' : 'Directo'}</p><div class="mt-5 border-t border-white/10 pt-4"><p class="text-[10px] font-semibold uppercase tracking-widest text-violet-300">Qué representa</p><p class="mt-1 text-xs leading-relaxed text-slate-300">${p.meaning}</p><p class="mt-4 text-[10px] font-semibold uppercase tracking-widest text-amber-300">Lectura del momento</p><p class="mt-1 text-xs leading-relaxed text-slate-400">${getPlanetReading(p)}</p></div></article>`;
       }).join('');
       renderPlanetMap(positions);
     }
 
     function renderPlanetMap(positions) {
       const orbit = document.querySelector('#planetOrbit');
-      const rings = [48, 60, 72, 82].map(size => `<span class="orbit-line" style="width:${size}%" aria-hidden="true"></span>`).join('');
+      const rings = [36, 54, 68, 80].map(size => `<span class="orbit-line" style="width:${size}%" aria-hidden="true"></span>`).join('');
       const markers = zodiacSigns.map((sign, index) => {
         const angle = (index * 30 - 90) * Math.PI / 180;
-        return `<span class="zodiac-marker" style="left:${50 + Math.cos(angle) * 47}%;top:${50 + Math.sin(angle) * 47}%" aria-hidden="true">${sign.glyph}</span>`;
+        const viewed = getSelectedSign();
+        const season = getCurrentSign();
+        const state = `${sign.id === viewed.id ? ' is-viewed' : ''}${sign.id === season.id ? ' is-season' : ''}`;
+        return `<span class="zodiac-marker${state}" style="left:${50 + Math.cos(angle) * 47}%;top:${50 + Math.sin(angle) * 47}%" aria-hidden="true">${sign.glyph}</span>`;
       }).join('');
       const bodies = positions.map((p, index) => {
         const angle = (p.longitude - 90) * Math.PI / 180;
@@ -479,61 +853,136 @@
     function createStarField() {
       const container = document.querySelector('#twinklingStars');
       const fragment = document.createDocumentFragment();
-      const amount = window.innerWidth < 640 ? 42 : 76;
-      const colors = ['#ffffff','#dbeafe','#fde68a','#ddd6fe'];
+      const amount = window.innerWidth < 640 ? 78 : 148;
+      const colors = ['#ffffff', '#f8fafc', '#dbeafe', '#fde68a', '#ddd6fe', '#e0f2fe'];
+      const reds = ['#fca5a5', '#fda4af', '#fb7185'];
       for (let i = 0; i < amount; i++) {
         const star = document.createElement('span');
-        const size = (Math.random() * 1.8 + .7).toFixed(1);
+        const bright = Math.random() < .14;
+        const size = (Math.random() * (bright ? 2.4 : 1.7) + (bright ? 1.1 : .55)).toFixed(1);
+        const color = Math.random() < .12
+          ? reds[Math.floor(Math.random() * reds.length)]
+          : colors[Math.floor(Math.random() * colors.length)];
         star.className = 'twinkle-star';
         star.style.left = `${(Math.random() * 100).toFixed(2)}%`;
         star.style.top = `${(Math.random() * 100).toFixed(2)}%`;
-        star.style.background = colors[Math.floor(Math.random() * colors.length)];
+        star.style.setProperty('--star-color', color);
         star.style.setProperty('--size', `${size}px`);
-        star.style.setProperty('--duration', `${(Math.random() * 3.8 + 2.8).toFixed(1)}s`);
-        star.style.setProperty('--delay', `${(-Math.random() * 6).toFixed(1)}s`);
-        star.style.setProperty('--min-opacity', (Math.random() * .16 + .06).toFixed(2));
-        star.style.setProperty('--max-opacity', (Math.random() * .45 + .48).toFixed(2));
+        star.style.setProperty('--duration', `${(Math.random() * 3.6 + 2.4).toFixed(1)}s`);
+        star.style.setProperty('--delay', `${(-Math.random() * 7).toFixed(1)}s`);
+        star.style.setProperty('--min-opacity', (Math.random() * .18 + .1).toFixed(2));
+        star.style.setProperty('--max-opacity', (Math.random() * .22 + (bright ? .82 : .7)).toFixed(2));
         fragment.appendChild(star);
       }
       container.appendChild(fragment);
     }
 
-    // Fase lunar aproximada basada en la lunación media desde una Luna Nueva conocida.
+    // Lunación media: ocho fases de ~45° (Rudhyar / Clark). La "marea" es de Brady.
     function getMoonPhase(date = new Date()) {
-      const knownNewMoon = Date.UTC(2000,0,6,18,14); const synodicMonth = 29.53058867;
+      const knownNewMoon = Date.UTC(2000,0,6,18,14);
+      const synodicMonth = 29.53058867;
       const age = (((date.getTime() - knownNewMoon) / dayMs) % synodicMonth + synodicMonth) % synodicMonth;
       const index = Math.floor((age / synodicMonth) * 8 + .5) % 8;
       const phases = [
-        ['Luna Nueva','🌑','Capítulo que empieza: todavía no se ve el resultado. Buen momento para nombrar una intención, no para exigir pruebas.'],
-        ['Luna Creciente','🌒','El ciclo toma cuerpo. Un primer paso pequeño vale más que un plan perfecto.'],
-        ['Cuarto Creciente','🌓','La tensión útil: hay que ajustar el rumbo sin abandonar lo que ya se sembró.'],
-        ['Gibosa Creciente','🌔','Afina y prepara. Lo que está creciendo pide detalle, no un nuevo comienzo.'],
-        ['Luna Llena','🌕','Culminación: se ve lo que el mes hizo visible. Observá, nombrá, no fuerces un cierre que todavía no llegó.'],
-        ['Gibosa Menguante','🌖','Empieza la cosecha interior. Compartí lo aprendido y soltá lo que ya cumplió su función.'],
-        ['Cuarto Menguante','🌗','Simplificá. El ciclo pide menos ruido antes de volver a oscurecerse.'],
-        ['Luna Menguante','🌘','Descanso e integración. No es el momento de forzar respuestas que necesitan silencio.']
+        {
+          name:'Luna Nueva', icon:'🌑', beat:'Empezar', arc:'Fase 1 de 8',
+          quality:'El mes empieza a oscuras: hay una idea, todavía no hay resultado. Anotá hacia dónde querés ir. Pedir pruebas ahora es demasiado pronto.',
+          resources:{ tag:'Anotar', text:'Anotá prioridades y un número realista. Todavía no es momento de un gasto grande. Elegí poco, y que te importe de verdad: lo que empieces ahora lo vas a tener que sostener todo el mes.' },
+          bonds:{ tag:'Cerca', text:'Un gesto chico alcanza. No hace falta anunciarlo ni pedirle al otro una respuesta definitiva. Preguntá qué necesita, y qué necesitás vos.' },
+          making:{ tag:'Anotar', text:'Escribí qué querés hacer, el primer paso y por qué vale la pena. Quedate con una sola cosa. Si agregás más ideas ahora, se pisan entre sí.' }
+        },
+        {
+          name:'Luna Creciente', icon:'🌒', beat:'Dar un paso', arc:'Fase 2 de 8',
+          quality:'Vuelve un poco de luz. Lo que empezaste en la luna nueva empieza a verse. También pueden volver temas viejos: nombrálos y seguí. El gesto de ahora es un paso visible, no un segundo comienzo.',
+          resources:{ tag:'Probar', text:'Mostrá algo chico: un precio, un borrador, una prueba. Ya hay un camino en marcha; abrir otro ahora no ayuda. Quedate con lo que ya elegiste, aunque todavía se vea frágil.' },
+          bonds:{ tag:'Mostrar', text:'Dejá que el otro note el cambio, sin pedirle que el vínculo “ya esté listo”. Si vuelve un tema viejo, nombralo. No lo uses para cortar lo que recién empieza.' },
+          making:{ tag:'Un paso', text:'Un primer movimiento, aunque sea imperfecto, sirve más que otro plan. Antes, despejá lo que quedó colgado del mes pasado.' }
+        },
+        {
+          name:'Cuarto Creciente', icon:'🌓', beat:'Actuar', arc:'Fase 3 de 8',
+          quality:'Hay que actuar. Si aparece tensión, no significa que falló: es parte de este momento. Ajustá el rumbo y seguí con lo que ya empezaste.',
+          resources:{ tag:'Negociar', text:'Presentá, pedí, mové las cosas. Sirve para que se vea y se cierre un trato, no para armar el negocio de cero. Si hay roce, es el costo de avanzar, no una señal de parar.' },
+          bonds:{ tag:'Decir', text:'Decí lo que necesitás. Puede haber roce. Mejor un límite claro que callar para no molestar. Escuchá, pero no uses la escucha para no elegir.' },
+          making:{ tag:'Hacer visible', text:'Pasá de la idea a algo que otro pueda ver: una fecha, un envío, un borrador. Este momento pide algo hecho, no otra nota en el cuaderno.' }
+        },
+        {
+          name:'Gibosa Creciente', icon:'🌔', beat:'Afinar', arc:'Fase 4 de 8',
+          quality:'Ya se ve cómo viene la cosa, aunque todavía no está lista. Ahora toca cuidar el detalle, no empezar de nuevo. Sostené lo que ya está en marcha.',
+          resources:{ tag:'Ajustar', text:'Ajustá costos, plazos y condiciones de lo que ya está andando. Cambiar de plan ahora tira abajo lo que venía creciendo. Si un número no cierra, mejor saberlo ahora.' },
+          bonds:{ tag:'Sostener', text:'Cuidá lo que ya hay. Las ganas de que “ya esté resuelto” suelen lastimar. Un “sigo acá” vale más que una gran escena.' },
+          making:{ tag:'Preparar', text:'Trabajá con lo que ya está en curso. Puede ir bien o puede verse que no era el camino. Las dos cosas se pueden decir en voz alta. No finjas que todavía estás en luna nueva.' }
+        },
+        {
+          name:'Luna Llena', icon:'🌕', beat:'Recoger', arc:'Fase 5 de 8',
+          quality:'Es el punto más alto del mes: se ve el resultado de lo que empezaste. Mirá, nombrá, recogé. No es el momento de empezar otra cosa.',
+          resources:{ tag:'Cobrar', text:'Cobrá, cerrá un trato, mirá cómo te fue este mes. No es buen momento para un gasto grande ni para agrandar el negocio solo porque ahora se ve más claro. La luna llena pide recoger, no empezar de nuevo.' },
+          bonds:{ tag:'Conversar', text:'Las emociones se ven más. Hablá con honestidad y escuchá sin apurarte a terminar. La luna llena muestra el vínculo como es hoy, no como podría ser la semana que viene. Reconocé lo que está bien; no uses este momento para juzgar.' },
+          making:{ tag:'Mostrar', text:'Mostrá o entregá lo que ya hiciste. No empieces un proyecto nuevo: es momento de ver el resultado. Si no salió como esperabas, nombralo. No hace falta empujar más.' }
+        },
+        {
+          name:'Gibosa Menguante', icon:'🌖', beat:'Compartir', arc:'Fase 6 de 8',
+          quality:'El punto alto de la luna llena ya pasó. Ahora toca compartir lo aprendido y dejar lo que no sirvió. Menos producir de más, más dar a conocer lo que ya está.',
+          resources:{ tag:'Cerrar', text:'Mejor revisar números, enseñar o renegociar que abrir algo nuevo. Si un camino ya no da más, es normal sentirlo ahora. Quedate con lo útil del mes; no persigas el momento de la luna llena.' },
+          bonds:{ tag:'Compartir', text:'Contá lo que viste en la luna llena. Ahora toca reparar y soltar, no conquistar. Si el vínculo pide menos intensidad, no es que se enfrió: cambió el ritmo del mes.' },
+          making:{ tag:'Cerrar', text:'Compartí lo que aprendiste: una nota, una charla, un cierre. Mostrá lo que ya está, sin pretender que siga creciendo. Lo que no se terminó, se deja.' }
+        },
+        {
+          name:'Cuarto Menguante', icon:'🌗', beat:'Reordenar', arc:'Fase 7 de 8',
+          quality:'Otra vez hay que actuar, pero hacia adentro: ordenar lo que ya existe, no empezar algo nuevo. Se ve con más claridad lo que no funcionó.',
+          resources:{ tag:'Revisar', text:'Simplificá, recortá lo que no rinde, renegociá. El movimiento sirve para mejorar lo que ya tenés, no para abrir otra cosa.' },
+          bonds:{ tag:'Revisar', text:'Los acuerdos se prueban. Sirve una charla difícil, un límite o una reparación, sobre lo que ya existe. Empezar un vínculo de cero ahora no encaja.' },
+          making:{ tag:'Ordenar', text:'Editá, juntá, tirá lo que no sirve. Pueden aparecer ideas nuevas, y casi siempre hablan de temas viejos. Usalas para mejorar lo que ya sabés hacer, no para fingir que estás empezando de cero.' }
+        },
+        {
+          name:'Luna Menguante', icon:'🌘', beat:'Soltar', arc:'Fase 8 de 8',
+          quality:'Se oscurece de nuevo. Juntá lo que sirvió y dejá espacio para el mes que viene. Puede sentirse vacío; no lo llenes a las apuradas.',
+          resources:{ tag:'No gastar', text:'Cerrá cuentas y pendientes. Un gasto grande ahora ocupa el lugar de lo que todavía no empezó. Si algo ya no va, dejalo ir.' },
+          bonds:{ tag:'Soltar', text:'Menos estímulos, más silencio. No fuerces una definición. Si un vínculo se adelgaza, puede ser el mes que termina, no un juicio sobre las personas.' },
+          making:{ tag:'Descansar', text:'No llenes el silencio con un anuncio. Guardá una nota o una sola idea, y descansá. La próxima luna creciente funciona mejor si ahora hay espacio.' }
+        }
       ];
       const illumination = Math.round((1 - Math.cos(2 * Math.PI * age / synodicMonth)) / 2 * 100);
-      return { name:phases[index][0], icon:phases[index][1], advice:phases[index][2], illumination, index };
+      return { ...phases[index], illumination, index };
     }
 
     function renderMoonAdvice() {
       const moon = getMoonPhase();
-      document.querySelector('#moonIcon').textContent = moon.icon; document.querySelector('#moonPhase').textContent = moon.name;
-      document.querySelector('#moonIllumination').textContent = `${moon.illumination}% de iluminación aproximada`;
-      document.querySelector('#moonAdvice').textContent = moon.advice;
-      const growing = moon.index > 0 && moon.index < 4, full = moon.index === 4, resting = moon.index > 4;
+      document.querySelector('#moonIcon').textContent = moon.icon;
+      document.querySelector('#moonPhase').textContent = moon.name;
+      document.querySelector('#moonBeat').textContent = moon.beat;
+      document.querySelector('#moonIllumination').textContent = `${moon.illumination}% de iluminación aproximada · ${moon.arc}`;
+      document.querySelector('#moonAdvice').textContent = moon.quality;
       const cards = [
-        { icon:'↗', title:'Negocios / Dinero', tag:growing?'Avanzar':resting?'Revisar':'Planificar', text:growing?'El ciclo favorece mostrar, negociar y darle visibilidad a algo que ya tiene forma.':resting?'Mejor auditar, renegociar y cerrar pendientes que abrir una expansión grande.':'Definí números y prioridades; el compromiso grande puede esperar a que el mes gane luz.' },
-        { icon:'♡', title:'Vínculos', tag:full?'Conversar':resting?'Reparar':'Acercarse', text:full?'Lo emocional está más visible: hablá con honestidad y escuchá sin apurarte a cerrar.':resting?'Buena etapa para soltar defensas viejas y reparar con límites claros, no con culpas.':'Un gesto nuevo alcanza. Dejá que el vínculo marque su ritmo; no lo leas como un veredicto.' },
-        { icon:'✦', title:'Proyectos', tag:growing?'Impulsar':resting?'Refinar':'Sembrar', text:growing?'Convertí la intención en algo concreto, aunque sea imperfecto. El ciclo pide movimiento.':resting?'Editá y simplificá. El próximo comienzo será más nítido con menos ruido.':'Escribí la intención, el primer hito y por qué vale la pena. Todavía no hace falta el anuncio público.' }
+        { icon:'↗', title:'Recursos / dinero', ...moon.resources },
+        { icon:'♡', title:'Vínculos', ...moon.bonds },
+        { icon:'✦', title:'Lo que estás haciendo', ...moon.making }
       ];
-      document.querySelector('#adviceCards').innerHTML = cards.map(c => `<article class="glass rounded-3xl border border-white/10 p-7 transition hover:border-violet-400/30"><div class="flex items-center justify-between"><span class="text-3xl text-violet-300">${c.icon}</span><span class="rounded-full bg-violet-400/10 px-3 py-1 text-xs font-semibold text-violet-300">${c.tag}</span></div><h3 class="mt-8 font-display text-2xl text-parchment">${c.title}</h3><p class="mt-4 text-sm leading-relaxed text-slate-400">${c.text}</p></article>`).join('');
+      document.querySelector('#adviceCards').innerHTML = cards.map(c => `<article class="glass flex h-full flex-col rounded-3xl border border-white/10 p-7 transition hover:border-violet-400/30 sm:p-8"><div class="flex items-center justify-between"><span class="text-3xl text-violet-300">${c.icon}</span><span class="rounded-full bg-violet-400/10 px-3 py-1 text-xs font-semibold text-violet-300">${c.tag}</span></div><h3 class="mt-8 font-display text-2xl text-parchment">${c.title}</h3><p class="mt-4 text-sm leading-relaxed text-slate-400">${c.text}</p></article>`).join('');
+      renderMoonForSign();
+    }
+
+    function renderMoonForSign() {
+      const el = document.querySelector('#moonForSign');
+      if (!el) return;
+      const you = getSelectedSign();
+      const moon = getMoonPhase();
+      const moonSign = calculatePlanetPositions().find(p => p.name === 'Luna').sign;
+      el.textContent = `Desde ${you.name}: ${moonMeetsSign(you, moon, moonSign)}`;
     }
 
     function renderZodiacGrid() {
       document.querySelector('#zodiacGrid').innerHTML = zodiacSigns.map(s => `<button class="zodiac-card group relative min-h-52 overflow-hidden rounded-3xl border border-white/10 bg-white/[.035] p-5 text-left transition duration-300 hover:-translate-y-1.5 hover:border-amber-400/35 hover:shadow-glow focus:outline-none focus:ring-2 focus:ring-amber-400" data-sign="${s.id}" aria-label="Ver información de ${s.name}"><span class="block font-display text-5xl text-amber-300 transition duration-300 group-hover:scale-110">${s.glyph}</span><span class="mt-6 block font-display text-2xl text-parchment">${s.name}</span><span class="mt-1 block text-xs leading-relaxed text-slate-500">${s.dates}</span><span class="mt-4 inline-flex rounded-full border px-2.5 py-1 text-[11px] font-semibold ${elementStyles[s.element]}">${s.element} · ${s.quality}</span></button>`).join('');
-      document.querySelectorAll('[data-sign]').forEach(btn => btn.addEventListener('click', () => openModal(zodiacSigns.find(s => s.id === btn.dataset.sign))));
+      document.querySelectorAll('#zodiacGrid [data-sign]').forEach(btn => btn.addEventListener('click', () => openModal(zodiacSigns.find(s => s.id === btn.dataset.sign))));
+      highlightZodiacGrid();
+    }
+
+    function highlightZodiacGrid() {
+      const viewed = getSelectedSign();
+      document.querySelectorAll('#zodiacGrid [data-sign]').forEach(btn => {
+        const on = btn.dataset.sign === viewed.id;
+        btn.classList.toggle('border-amber-400/45', on);
+        btn.classList.toggle('shadow-glow', on);
+      });
     }
 
     function openModal(sign) {
@@ -566,48 +1015,213 @@
           <div class="rounded-2xl border border-amber-400/15 bg-amber-400/5 p-5"><h3 class="font-semibold text-amber-300">Cuando se tensa</h3><ul class="mt-4 space-y-3">${sign.weaknesses.map(x => `<li class="flex gap-3 text-sm text-slate-300"><span class="text-amber-400">●</span>${x}</li>`).join('')}</ul></div>
         </div>
         <blockquote class="mt-8 border-l-2 border-amber-400 pl-5 font-display text-xl italic text-slate-300">“${sign.phrase}”</blockquote>
+        <button type="button" id="modalUseSign" class="mt-6 rounded-full bg-amber-400 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-amber-300">Leer el cielo desde ${sign.name}</button>
         <p class="mt-6 text-xs leading-relaxed text-slate-500">El signo solar es un capítulo del año, no toda la persona. Una carta natal suma Luna, ascendente, casas y aspectos.</p>`;
+      document.querySelector('#modalUseSign').addEventListener('click', () => {
+        setSelectedSign(sign.id);
+        closeModal({ restoreFocus: false });
+        requestAnimationFrame(() => {
+          const sky = document.querySelector('#cielo');
+          if (!sky) return;
+          history.pushState(null, '', '#cielo');
+          sky.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
       const modal = document.querySelector('#signModal'); modal.classList.remove('hidden'); modal.classList.add('flex'); document.body.style.overflow = 'hidden'; document.querySelector('#closeModal').focus();
     }
-    function closeModal() { const modal = document.querySelector('#signModal'); modal.classList.add('hidden'); modal.classList.remove('flex'); document.body.style.overflow = ''; lastFocusedElement?.focus(); }
+    function closeModal({ restoreFocus = true } = {}) {
+      const modal = document.querySelector('#signModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      if (restoreFocus) lastFocusedElement?.focus();
+    }
+
+    function signSteps(fromSign, toSign) {
+      const from = zodiacSigns.findIndex(s => s.id === fromSign.id);
+      const to = zodiacSigns.findIndex(s => s.id === toSign.id);
+      const steps = (to - from + 12) % 12;
+      return { steps, distance: Math.min(steps, 12 - steps) };
+    }
+
+    function sunMeetsSign(you, season) {
+      const { steps, distance } = signSteps(you, season);
+      if (distance === 0) return `El Sol está en ${you.name}: es tu temporada. Se ve más cómo te mostrás. Nombralo; no hace falta agrandarlo.`;
+      if (distance === 1) {
+        return steps === 1
+          ? `El Sol ya está en ${season.name}, el signo que sigue a ${you.name}. Tu temporada quedó atrás. Un ajuste chico; no un cambio de rumbo.`
+          : `El Sol está en ${season.name}, el signo de antes de ${you.name}. Se acerca tu temporada. Prepará; no adelantes el estreno.`;
+      }
+      if (distance === 2) return `El Sol en ${season.name} le queda cómodo a ${you.name}: hay margen para un paso o un acuerdo, sin pelearte con el mes.`;
+      if (distance === 3) return `El Sol en ${season.name} tensa el ritmo de ${you.name}. El mes pide otra velocidad que la tuya. Ajustá; no hace falta romper.`;
+      if (distance === 4) return `El Sol en ${season.name} habla el mismo elemento que ${you.name} (${you.element.toLowerCase()}). El mes se entiende fácil. El riesgo es no hacer nada porque parece que ya fluye.`;
+      if (distance === 5) return `El Sol en ${season.name} no encaja solo con ${you.name}. Hace falta un ajuste. No es enemigo; es incómodo.`;
+      return `El Sol está en ${season.name}, el signo opuesto a ${you.name}. Se ve el otro polo: el vínculo, el contraste, lo que te falta nombrar.`;
+    }
+
+    function aspectChip(you, season) {
+      const { steps, distance } = signSteps(you, season);
+      if (distance === 0) return 'Sol en tu signo';
+      if (distance === 1) return steps === 1 ? 'Temporada que sigue' : 'Temporada que se acerca';
+      if (distance === 2) return 'Diálogo fácil';
+      if (distance === 3) return 'Ritmos distintos';
+      if (distance === 4) return 'Mismo elemento';
+      if (distance === 5) return 'Ajuste';
+      return 'Signo opuesto';
+    }
+
+    function moonMeetsSign(you, moon, moonSign) {
+      const { distance } = signSteps(you, moonSign);
+      const phase = `Hoy es ${moon.name.toLowerCase()} (${moon.beat.toLowerCase()}) y la Luna pasa por ${moonSign.name}.`;
+      let meet = '';
+      if (distance === 0) meet = ' El humor y el cuerpo se escuchan más: está en tu signo.';
+      else if (distance === 3) meet = ' Con tu signo hay roce de ritmo: no hace falta resolverlo todo hoy.';
+      else if (distance === 4) meet = ' Habla el mismo elemento: el clima interior acompaña.';
+      else if (distance === 6) meet = ' Está en el signo opuesto: se ve más el otro, o lo que hoy necesitás y no estás dando.';
+      const moves = {
+        Marte:'actuar o marcar un límite, en una sola cosa',
+        Venus:'elegir lo que vale: un vínculo, un gusto, un no',
+        Mercurio:'pensar, preguntar o poner en palabras lo que estaba suelto',
+        Luna:'cuidar el cuerpo y lo cercano, sin convertirlo en control',
+        Sol:'mostrarte, sin inflar el gesto',
+        Júpiter:'buscar sentido o ampliar el mapa, sin prometer de más',
+        Saturno:'darle forma y tiempo a lo que ya existe'
+      };
+      return `${phase}${meet} El gesto de ${you.name} hoy es ${moves[you.ruler]}.`;
+    }
+
+    function planetInSign(you, positions) {
+      const order = ['Mercurio','Venus','Marte','Júpiter','Saturno'];
+      const hit = order.map(name => positions.find(p => p.name === name)).find(p => p && p.sign.id === you.id);
+      if (!hit) return '';
+      const focus = {
+        Mercurio:'pensar y hablar', Venus:'elegir y vincularte', Marte:'actuar y marcar un límite',
+        Júpiter:'ampliar el sentido', Saturno:'darle forma y tiempo'
+      }[hit.name];
+      const retro = hit.retrograde ? ` ${hit.name} está retrógrado: mejor revisar que lanzar.` : '';
+      return `${hit.name} está en tu signo: ${focus} se nota más.${retro}`;
+    }
+
+    function horoscopeChip(label) {
+      return `<span class="rounded-full border border-white/10 bg-white/[.04] px-3 py-1 text-[11px] font-semibold text-slate-300">${label}</span>`;
+    }
 
     function renderHoroscope() {
       const select = document.querySelector('#horoscopeSign');
-      const sign = zodiacSigns.find(s => s.id === select.value) || getCurrentSign();
-      select.value = sign.id;
-      const expression = signExpressions[sign.id];
-      const seed = (new Date().getDate() + zodiacSigns.indexOf(sign) + (activePeriod === 'monthly' ? 7 : 0)) % 3;
-      const daily = [
-        `Hoy el acento de ${sign.name} está en ${expression}. Una conversación concreta puede ordenar lo que venías ampliando: priorizá un hecho, no una teoría.`,
-        `El día pide un gesto propio de ${sign.name}: ${expression}, pero en una sola tarea que puedas terminar. El avance chico cuenta más que el plan perfecto.`,
-        `Algo cotidiano puede mostrarte el patrón de ${sign.name}. Escuchá el cuerpo, marcá un límite y dejá una pausa antes de responder.`
-      ];
-      const monthly = [
-        `Este mes, ${sign.name} invita a ${expression} sin convertirlo en un destino. Revisá cómo administrás esa función: lo que simplifiques ahora deja espacio para una decisión más tuya.`,
-        `El mes pone en juego el estilo de ${sign.name} —${sign.element.toLowerCase()} ${sign.quality.toLowerCase()}— sobre todo en vínculos y acuerdos. Decí lo que necesitás; la armonía no puede ser silencio.`,
-        `Para ${sign.name}, la constancia va a servir más que la intensidad. Construí sobre lo que ya funciona y soltá la urgencia de tener todo resuelto.`
-      ];
-      document.querySelector('#horoscopeGlyph').textContent = sign.glyph;
-      document.querySelector('#horoscopeTitle').textContent = `${sign.name} · ${activePeriod === 'daily' ? 'Hoy' : 'Este mes'}`;
-      document.querySelector('#horoscopeText').textContent = (activePeriod === 'daily' ? daily : monthly)[seed];
+      const you = getSelectedSign();
+      if (select) select.value = you.id;
+      const season = getCurrentSign();
+      const moon = getMoonPhase();
+      const daily = activePeriod === 'daily';
+      const paragraphs = daily
+        ? dailyLinesFor(you)
+        : [
+            sunMeetsSign(you, season),
+            `Durante estas semanas la Luna recorre las ocho fases. El acento no es un día: es el Sol en ${season.name} encontrándose con ${you.name}. ${you.name} es ${you.element.toLowerCase()} ${you.quality.toLowerCase()}: ${qualityHints[you.quality].replace(/^Ritmo de [^:]+: /i, '')} Usalo; no lo pelees.`
+          ];
+      const chips = daily
+        ? [horoscopeChip(`Temporada de ${season.name}`), horoscopeChip(aspectChip(you, season)), horoscopeChip(moon.name)]
+        : [horoscopeChip(`Sol en ${season.name}`), horoscopeChip(aspectChip(you, season)), horoscopeChip(`${you.element} · ${you.quality}`)];
+      document.querySelector('#horoscopeGlyph').textContent = you.glyph;
+      document.querySelector('#horoscopeTitle').textContent = daily ? `${you.name} · Hoy` : `${you.name} · Esta temporada`;
+      document.querySelector('#horoscopeMeta').innerHTML = chips.join('');
+      document.querySelector('#horoscopeText').innerHTML = paragraphs.map(p => `<p>${p}</p>`).join('');
+      document.querySelector('#horoscopeNote').textContent = daily
+        ? 'Signo solar más el cielo de hoy: el Sol, la Luna y su fase. No es una carta natal ni un pronóstico de hechos.'
+        : 'Lectura de la temporada tropical —donde está el Sol ahora—, no del mes del calendario. Tampoco es una carta natal.';
       document.querySelectorAll('.period-btn').forEach(b => {
         const active = b.dataset.period === activePeriod;
         b.className = `period-btn rounded-full px-4 py-2 text-sm font-semibold transition ${active ? 'bg-amber-400 text-slate-950' : 'text-slate-400 hover:text-white'}`;
       });
     }
 
+    function siteShareBase() {
+      if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+        return 'https://devcaballero.github.io/eclipta/';
+      }
+      const path = location.pathname.replace(/index\.html$/i, '');
+      return `${location.origin}${path}`;
+    }
+
+    function horoscopeShareUrl(signId) {
+      const url = new URL(siteShareBase());
+      url.searchParams.set('signo', signId);
+      url.hash = 'horoscopo';
+      return url.toString();
+    }
+
+    function horoscopeShareText() {
+      const you = getSelectedSign();
+      const season = getCurrentSign();
+      const daily = activePeriod === 'daily';
+      const heading = daily ? `${you.name} · Hoy` : `${you.name} · Esta temporada`;
+      const body = (daily ? dailyLinesFor(you) : [sunMeetsSign(you, season)]).join('\n\n');
+      const link = horoscopeShareUrl(you.id);
+      return `Horóscopo de ${heading} — Eclipta\n\n${body}\n\nUna guía, no un destino.\n${link}`;
+    }
+
+    async function shareHoroscope() {
+      const you = getSelectedSign();
+      const text = horoscopeShareText();
+      const status = document.querySelector('#shareHoroscopeStatus');
+      status.textContent = '';
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: `Horóscopo de ${you.name} — Eclipta`, text });
+          return;
+        }
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Texto copiado. Pegalo donde quieras.';
+        document.querySelector('#shareHoroscopeLabel').textContent = 'Copiado';
+        setTimeout(() => {
+          document.querySelector('#shareHoroscopeLabel').textContent = 'Compartir';
+          status.textContent = '';
+        }, 2200);
+      } catch {
+        status.textContent = 'No se pudo copiar. Seleccioná el texto a mano.';
+      }
+    }
+
     function initializeApp() {
       // El contenido principal se inicia primero y cada módulo queda aislado ante errores.
       const safely = (name, task) => { try { task(); } catch (error) { console.error(`[Eclipta] No se pudo iniciar ${name}:`, error); } };
-      safely('la temporada', renderSeason);
+      selectedSignId = getCurrentSign().id;
+      const signoFromUrl = new URLSearchParams(location.search).get('signo');
+      if (signoFromUrl && zodiacSigns.some(s => s.id === signoFromUrl)) selectedSignId = signoFromUrl;
+      carouselIndex = zodiacSigns.findIndex(s => s.id === selectedSignId);
+      if (carouselIndex < 0) carouselIndex = 0;
+      safely('la lectura del signo', () => { renderHero(); renderCarousel(); });
       safely('el reloj', updateClock);
       safely('las posiciones planetarias', renderPlanets);
       safely('la próxima alineación', renderAlignment);
       safely('la guía lunar', renderMoonAdvice);
       safely('los signos', renderZodiacGrid);
       safely('el fondo estelar', createStarField);
-      const select = document.querySelector('#horoscopeSign'); select.innerHTML = zodiacSigns.map(s => `<option value="${s.id}">${s.glyph} ${s.name}</option>`).join(''); select.value = getCurrentSign().id; renderHoroscope();
-      select.addEventListener('change', renderHoroscope); document.querySelectorAll('.period-btn').forEach(b => b.addEventListener('click', () => { activePeriod = b.dataset.period; renderHoroscope(); }));
+      const select = document.querySelector('#horoscopeSign');
+      select.innerHTML = zodiacSigns.map(s => `<option value="${s.id}">${s.glyph} ${s.name}</option>`).join('');
+      select.value = selectedSignId;
+      renderHoroscope();
+      select.addEventListener('change', () => setSelectedSign(select.value));
+      document.querySelectorAll('.period-btn').forEach(b => b.addEventListener('click', () => { activePeriod = b.dataset.period; renderHoroscope(); }));
+      document.querySelector('#shareHoroscopeBtn').addEventListener('click', () => { shareHoroscope(); });
+      document.querySelector('#carouselPrev').addEventListener('click', () => goToCarousel(carouselIndex - 1, { user: true }));
+      document.querySelector('#carouselNext').addEventListener('click', () => goToCarousel(carouselIndex + 1, { user: true }));
+      const carousel = document.querySelector('#horoscopeCarousel');
+      carousel.addEventListener('mouseenter', pauseCarousel);
+      carousel.addEventListener('mouseleave', () => { if (!reduceMotion) startCarousel(); });
+      carousel.addEventListener('focusin', pauseCarousel);
+      carousel.addEventListener('focusout', event => {
+        if (!carousel.contains(event.relatedTarget) && !reduceMotion) startCarousel();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) pauseCarousel();
+        else if (!reduceMotion) startCarousel();
+      });
+      startCarousel();
       document.querySelector('#closeModal').addEventListener('click', closeModal); document.querySelector('#signModal').addEventListener('click', e => { if (e.target.id === 'signModal') closeModal(); });
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySelector('#signModal').classList.contains('hidden')) closeModal(); });
       document.querySelector('#year').textContent = new Date().getFullYear(); setInterval(updateClock, 1000); setInterval(updateAlignmentCountdown, 1000);
